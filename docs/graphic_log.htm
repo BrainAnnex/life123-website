@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life123 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../common.css">
+    <link rel="stylesheet" type="text/css" href="docs.css">
+</head>
+
+<body>
+
+<div class='navmenu-header'>
+    <span style='font-weight:bold'><a href='/guide' title='Life123 Guide'>Life123 Guide</a></span>
+    <a style='margin-left:100px' href='#'>^TOP</a> 
+</div>
+
+
+<div class="scroll-canvas">
+
+
+
+<h1>GraphicLog &ndash; Reference Guide</h1>
+
+
+<p style="margin-top:30px; font-size:24px">
+<a href="https://github.com/BrainAnnex/life123/blob/main/life123/visualization/graphic_log.py" target="_blank">Source code</a>
+</p>
+
+
+<div class='sidebar-left'>
+
+    <br><a href='#GraphicLog' style='font-weight:bold; font-size:18px'>Class GraphicLog</a><br>
+    <a href='#GraphicLog_is_initialized' style='margin-left:40px'>is_initialized</a><br>
+    <a href='#GraphicLog_config' style='margin-left:40px'>config</a><br>
+    <a href='#GraphicLog_export_plot' style='margin-left:40px'>export_plot</a><br>
+
+</div>    <!-- sidebar-left -->
+
+
+
+
+<a name='GraphicLog'></a>
+<h1 class='class-name'>Class GraphicLog</h1>
+<pre>
+    To simplify use of HtmlLog and Vue components from within this project
+    </pre>
+
+
+<a name='GraphicLog_is_initialized'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>is_initialized</td><td>cls</td><td>bool</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return True if this module has been initialized, or False otherwise
+
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='GraphicLog_config'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>config</td><td>cls, filename, components: Union[str, List[str]], mode='overwrite', extra_js=None, local_files=False, home_rel_path=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Initialize this library
+        
+        :param filename:        Name, with FULL path, of the desired log file
+        :param components:      Either a string or list of strings,
+                                with the name(s) of ALL the Vue.js graphic components that will be used in the log file
+        :param mode:            A string with the desired logging mode.  Must be one of:
+                                    "overwrite" - if the log file exists, first clear it; otherwise, create it
+                                    "multiple"  - each run's output should go into a separate file (consecutively numbered)
+                                    (note the "append" mode of the class HtmlLog cannot be used)
+        :param extra_js:        Optional string with the name of an "extra" JavaScript file to include
+                                    ("extra" refers to the fact that several JS files are already automatically included)
+                                
+        :param local_files:     If True, local files will be used for the Vue components (see arg "home_rel_path")
+        :param home_rel_path:   Relative path from location of *THE LOG FILE* to the Life123's project home
+                                    NEW: ONLY APPLICABLE IF local_files=True ; otherwise, it's simply ignored
+                                    EXAMPLE: "../../.."
+
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='GraphicLog_export_plot'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>export_plot</td><td>cls, data: dict, graphic_component: str, print_notification=True</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Send a Vue-based plot to the log file
+
+        :param data:                A python dictionary of data to pass to the Vue component
+        :param graphic_component:   A string with the name of the existing Vue.js component to use.
+                                        EXAMPLE: "vue_curves_4" (assuming that a js file with such a component exists)
+        :param print_notification:  If True, something is printed to inform of what's happening with the log file
+        :return:                    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+</div>  <!-- scroll-canvas -->
+
+</body>
+</html>

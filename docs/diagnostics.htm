@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life123 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../common.css">
+    <link rel="stylesheet" type="text/css" href="docs.css">
+</head>
+
+<body>
+
+<div class='navmenu-header'>
+    <span style='font-weight:bold'><a href='/guide' title='Life123 Guide'>Life123 Guide</a></span>
+    <a style='margin-left:100px' href='#'>^TOP</a> 
+</div>
+
+<div class="scroll-canvas">
+
+
+
+<h1>Diagnostics &ndash; Reference Guide</h1>
+
+<p>
+<i>This guide is for versions 1.0.0<b>rc.6<sup>+</sup></b> (Release Candidate)</i>
+</p>
+
+
+<p style="margin-top:30px; font-size:22px">
+<a href="https://github.com/BrainAnnex/life123/blob/main/life123/diagnostics.py" target="_blank">Source code</a>
+</p>
+
+
+
+
+
+
+<div class='sidebar-left'>
+
+    <br><a href='#Diagnostics' style='font-weight:bold; font-size:18px'>Class Diagnostics</a><br>
+    <a href='#Diagnostics___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#Diagnostics_save_rxn_data' style='margin-left:40px'>save_rxn_data</a><br>
+    <a href='#Diagnostics_save_diagnostic_aborted_rxns' style='margin-left:40px'>save_diagnostic_aborted_rxns</a><br>
+    <a href='#Diagnostics_annotate_abort_rxn_data' style='margin-left:40px'>annotate_abort_rxn_data</a><br>
+    <a href='#Diagnostics_get_rxn_rates' style='margin-left:40px'>get_rxn_rates</a><br>
+    <a href='#Diagnostics_get_rxn_data' style='margin-left:40px'>get_rxn_data</a><br>
+    <a href='#Diagnostics_save_diagnostic_conc_data' style='margin-left:40px'>save_diagnostic_conc_data</a><br>
+    <a href='#Diagnostics_get_diagnostic_conc_data' style='margin-left:40px'>get_diagnostic_conc_data</a><br>
+    <a href='#Diagnostics_save_diagnostic_decisions_data' style='margin-left:40px'>save_diagnostic_decisions_data</a><br>
+    <a href='#Diagnostics_get_decisions_data' style='margin-left:40px'>get_decisions_data</a><br>
+    <a href='#Diagnostics_explain_reactions' style='margin-left:40px'>explain_reactions</a><br>
+    <a href='#Diagnostics_explain_time_advance' style='margin-left:40px'>explain_time_advance</a><br>
+    <a href='#Diagnostics_stoichiometry_checker' style='margin-left:40px'>stoichiometry_checker</a><br>
+    <a href='#Diagnostics_stoichiometry_checker_entire_run' style='margin-left:40px'>stoichiometry_checker_entire_run</a><br>
+
+<br>
+</div>    <!-- sidebar-left -->
+
+
+
+
+<a name='Diagnostics'></a>
+<h1 class='class-name'>Class Diagnostics</h1>
+<pre>
+    For the management of reaction diagnostic data
+    </pre>
+
+
+<a name='Diagnostics___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>reactions</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre></pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_save_rxn_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>save_rxn_data</td><td>rxn_index :int, system_time, time_step,
+                      increment_dict_single_rxn=None,
+                      aborted=False,
+                      rate=None,
+                      caption=""</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Save up diagnostic data for 1 reaction, for a simulation step
+        (by our convention, regardless of whether the step is completed or aborted)
+
+        :param rxn_index:                   The integer index (0-based) to identify the reaction of interest
+        :param system_time:                 The START time of the reaction step
+        :param time_step:                   The duration of the simulation step
+        :param increment_dict_single_rxn:   A dict mapping chemical labels to their concentration CHANGES during the simulation step,
+                                                for all the chemicals involved in the given reaction
+                                                EXAMPLE:  {"B": 1.5, "F": -31.6, "D": 19.9}
+        :param aborted:                     True is the current reaction step was aborted (i.e. will get repeated);
+                                                False (default) for normal situations
+        :param rate:                        [OPTIONAL] The value of the reaction rate (aka reaction velocity) at this step
+        :param caption:                     [OPTIONAL] String to describe the snapshot
+        :return:                            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_save_diagnostic_aborted_rxns'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>save_diagnostic_aborted_rxns</td><td>system_time, time_step,
+                                    caption=""</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Save up diagnostic data, for ALL reactions, in case of aborted simulation step
+
+        :param system_time: The START time of the reaction step
+        :param time_step:   The duration of the current simulation step
+        :param caption:     [OPTIONAL] string to describe the snapshot
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_annotate_abort_rxn_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>annotate_abort_rxn_data</td><td>msg: str</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Store the given value in the caption field of the last record
+        for EACH of the reaction-specific dataframes.
+        Also, set the "aborted" fields to "True"
+
+        :param msg: Value to set the comment field to
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_get_rxn_rates'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_rxn_rates</td><td>rxn_index :int</td><td>Union[pd.DataFrame, None]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a Pandas dataframe with 2 columns: "START_TIME" and "rate",
+        with the rates of the specified reaction at those times.
+
+        Note that the dataframe will have 1 LESS ROW than a corresponding dataframe of concentration history,
+        because the rate at the final time won't be known (since that time would be the start of a simulation step
+        that has not been done)
+
+        Also, aborted time steps are eliminated (only the rate of the final "re-do" is included)
+
+        :param rxn_index:   The integer index (0-based) to identify the reaction of interest
+        :return:            A Pandas dataframe with times and their corresponding reaction rates
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_get_rxn_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_rxn_data</td><td>rxn_index :int, head=None, tail=None,
+                     t=None, print_reaction=True</td><td>Union[pd.DataFrame, None]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a Pandas dataframe with the diagnostic run data of the requested SINGLE reaction,
+        from the time that the diagnostics were enabled by instantiating this class.
+
+        In particular, the dataframe contains the reaction rate at the start time,
+        and the "Delta" values for each of the chemicals
+        involved in the reaction - i.e. the change in their concentrations
+        over the time interval that *STARTS* at the value in the "START_TIME" column.
+        (So, there'll be no row with the final current System Time)
+
+        Note: entries are always added, even if an interval run is aborted and automatically re-done;
+              therefore, some entries will be duplicates in the "START_TIME" column.
+              Those entries with have a value of True in the "aborted" column.
+
+        Optionally, print out a brief description of the reaction.
+
+        Optionally, limit the dataframe to a specified numbers of rows at the end,
+        or just return one entry corresponding to a specific time
+        (the row with the CLOSEST time to the requested one, which will appear in an extra column
+        called "search_value")
+
+        :param rxn_index:       The integer index (0-based) to identify the reaction of interest
+
+        :param head:            (OPTIONAL) Number of records to return,
+                                    from the start of the diagnostic dataframe.
+        :param tail:            (OPTIONAL) Number of records to return,
+                                    from the end of the diagnostic dataframe.
+                                    If either the "head" arguments is passed, this argument will get ignored
+
+        :param t:               (OPTIONAL) Individual time to pluck out from the dataframe;
+                                    the row with closest time will be returned.
+                                    If this parameter is specified, an extra column - called "search_value" -
+                                    is inserted at the beginning of the dataframe
+                                    If either the "head" or the "tail" arguments are passed, this argument will get ignored
+
+        :param print_reaction:  (OPTIONAL) If True (default), concisely print out the requested reaction
+
+        :return:                If present, return a Pandas data frame with (all or some of)
+                                    the diagnostic data of the specified reaction.
+                                    Columns of the dataframes:
+                                    'START_TIME','time_step','aborted','Delta A','Delta B'...,'rate','caption'
+                                If not present, return None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_save_diagnostic_conc_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>save_diagnostic_conc_data</td><td>system_data, system_time, caption=""</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Save the diagnostic concentration data during the run, indexed by the current System Time.
+        Note: if an interval run is aborted, by convention NO entry is created here
+
+        :return: None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_get_diagnostic_conc_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_diagnostic_conc_data</td><td></td><td>pd.DataFrame</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the diagnostic concentration data saved during the run.
+        This will be a complete set of simulation steps,
+        even if the user elected to only save part of the history during the run.
+
+        Note: if the run of an interval step is aborted,
+              by convention NO entry is created here
+
+        :return: A Pandas dataframe, with the columns:
+                    'TIME' 	'A' 'B' ... 'caption'
+                    where 'A', 'B', ... are the labels of all the chemicals
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_save_diagnostic_decisions_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>save_diagnostic_decisions_data</td><td>system_time, data :dict,
+                                       delta_conc_arr :Union[np.ndarray, None], caption=""</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Used to save the diagnostic concentration data during the run, indexed by the given System Time.
+        Note: if an interval run is aborted, by convention an entry is STILL created here
+
+        :param system_time:
+        :param data:
+        :param delta_conc_arr:  A Numpy array of "delta concentrations".  EXAMPLE: array[1.23, 52.2]
+        :param caption:         [OPTIONAL] String with a caption for this record
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_get_decisions_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_decisions_data</td><td></td><td>pd.DataFrame</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Determine and return the diagnostic data about concentration changes at every step - by convention,
+        EVEN aborted ones
+    
+        :return:    A Pandas dataframe with a "TIME" column, and columns for all the "Delta concentration" values
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_explain_reactions'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>explain_reactions</td><td></td><td>bool</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Provide a detailed explanation of all the steps of the reactions,
+        from the saved diagnostic data
+
+        WARNING: Currently designed only for exactly 2 reactions!  
+
+        :return:    True if the diagnostic data is consistent for all the steps of all the reactions,
+                    or False otherwise
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_explain_time_advance'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>explain_time_advance</td><td>return_times=False, silent=False, sys_history=None</td><td>Union[None, tuple]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Use the saved-up diagnostic data, to print out details of the timescales of the reaction run
+
+        If diagnostics weren't enabled ahead of calling this function, an Exception is raised
+
+        EXAMPLE of output:
+            From time 0 to 0.0304, in 17 FULL steps of 0.0008
+            (for a grand total of 38 FULL steps)
+
+        :param return_times:    If True, all the critical times (times where the interval steps change)
+                                    are saved and returned as a list
+        :param silent:          If True, nothing gets printed out
+        :param sys_history:     [OPTIONAL] The system history.
+                                    If passed, use it in lieu of the diagnostic data;
+                                    a consideration is the fact that the user might only have asked
+                                    for PART of the history to be saved
+        :return:                Depending on the argument "return_times", it returns either None, or a pair with 2 lists:
+                                        1 - list of time values
+                                        2 - list of step sizes  (will have one less element than the first list)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_stoichiometry_checker'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>stoichiometry_checker</td><td>rxn_index :int, conc_arr_before: np.array, conc_arr_after: np.array</td><td>bool</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        For the indicated reaction, investigate the change in the concentration of the involved chemicals,
+        to ascertain whether the change is consistent with the reaction's stoichiometry.
+        See https://life123.science/reactions
+
+        IMPORTANT: this function is currently meant for simulations involving only 1 reaction 
+
+        NOTE: the concentration changes in chemicals not involved in the specified reaction are ignored
+
+        :param rxn_index:       The integer index (0-based) to identify the reaction of interest
+        :param conc_arr_before: Numpy array with the concentrations of ALL the chemicals (whether involved
+                                    in the reaction or not), in their index order, BEFORE the reaction step
+        :param conc_arr_after:  Same as above, but after the reaction
+
+        :return:                True if the change in reactant/product concentrations is consistent with the
+                                    reaction's stoichiometry, or False otherwise
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Diagnostics_stoichiometry_checker_entire_run'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>stoichiometry_checker_entire_run</td><td></td><td>bool</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Verify that the stoichiometry is satisfied in all the reaction steps,
+        using the diagnostic data from an earlier run
+
+        IMPORTANT: this function is currently meant for simulations involving only 1 reaction
+
+        :return:    True if everything checks out, or False otherwise
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+</div>  <!-- scroll-canvas -->
+
+</body>
+</html>

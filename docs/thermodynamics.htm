@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life123 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../common.css">
+    <link rel="stylesheet" type="text/css" href="docs.css">
+</head>
+
+<body>
+
+<div class='navmenu-header'>
+    <span style='font-weight:bold'><a href='/guide' title='Life123 home'>Life123 Guide</a></span>
+    <a style='margin-left:100px' href='#'>^TOP</a> 
+</div>
+
+
+
+<div class="scroll-canvas">
+
+
+
+<h1>ThermoDynamics &ndash; Reference Guide</h1>
+
+
+<p>
+<i>This guide is for versions 1.0.0<b>rc.8+</b> (Release Candidate)</i>
+</p>
+
+
+<p style="margin-top:30px; font-size:24px">
+<a href="https://github.com/BrainAnnex/life123/blob/main/life123/thermodynamics.py" target="_blank">Source code</a>
+</p>
+
+
+
+
+
+
+<div class='sidebar-left'>
+
+    <br><a href='#ThermoDynamics' style='font-weight:bold; font-size:18px'>Class ThermoDynamics</a><br>
+    <a href='#ThermoDynamics_equilibrium_constant_from_gibbs_energy' style='margin-left:40px'>equilibrium_constant_from_gibbs_energy</a><br>
+    <a href='#ThermoDynamics_gibbs_energy_from_equilibrium_constant' style='margin-left:40px'>gibbs_energy_from_equilibrium_constant</a><br>
+    <a href='#ThermoDynamics_gibbs_energy_from_enthalpy_entropy' style='margin-left:40px'>gibbs_energy_from_enthalpy_entropy</a><br>
+    <a href='#ThermoDynamics_enthalpy_from_gibbs_energy' style='margin-left:40px'>enthalpy_from_gibbs_energy</a><br>
+    <a href='#ThermoDynamics_entropy_from_gibbs_energy' style='margin-left:40px'>entropy_from_gibbs_energy</a><br>
+    <a href='#ThermoDynamics_extract_thermodynamic_data' style='margin-left:40px'>extract_thermodynamic_data</a><br>
+    <a href='#ThermoDynamics_relative_population_states' style='margin-left:40px'>relative_population_states</a><br>
+
+<br>
+</div>    <!-- sidebar-left -->
+
+
+
+
+<a name='ThermoDynamics'></a>
+<h1 class='class-name'>Class ThermoDynamics</h1>
+<pre>
+    Manage the Thermodynamics aspects of reactions:
+    changes in Gibbs Free Energy, Enthalpy, Entropy - and how
+    they relate to equilibrium constant, at a given temperature.
+
+    This class does NOT get instantiated.
+
+    UNITS internally used (same as the DEFAULT units for the function calls):
+        Temperature:    degree K
+        Energy:         kJ              <- NOTE the divergence from SI units, for familiarity of convention
+        Molar energy:   kJ/mol
+        Molar entropy:  Joules/(mol·K)  <- NOTE : Joules, NOT kJ, for the entropy!
+
+    USING ALTERNATE UNITS:
+        We're *beginning* to phase in the units.py module.
+        Some - but not yet all - functions now accept arguments such as temp=(25, C)
+
+    ENTITIES:
+            "K"       (equilibrium constant - from thermodynamic data)
+            "delta_H" (change in Enthalpy: Enthalpy of Products - Enthalpy of Reactants)
+            "delta_S" (change in Entropy)
+            "delta_G" (change in Gibbs Free Energy)
+
+            No correction is made for the temperature dependency of delta_H
+    </pre>
+
+
+<a name='ThermoDynamics_equilibrium_constant_from_gibbs_energy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>equilibrium_constant_from_gibbs_energy</td><td>delta_G :float, temp :float|tuple</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute a reaction's equilibrium constant from its change in Gibbs Free Energy,
+        at the specified temperature
+
+        :param delta_G: Change in Gibbs Free Energy (from reactants to products), in kJ/mol
+        :param temp:    In degrees Kelvin, or in pair format such as (25, C)
+        :return:        The reaction's equilibrium constant
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ThermoDynamics_gibbs_energy_from_equilibrium_constant'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>gibbs_energy_from_equilibrium_constant</td><td>K :float, temp :float|tuple</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute a reaction's change in its Gibbs Free Energy from its equilibrium constant,
+        at the specified temperature
+
+        :param K:       The reaction's equilibrium constant
+        :param temp:    In degrees Kelvin, or in pair format such as (25, C)
+        :return:        The reaction's change in Gibbs Free Energy (from reactants to products),
+                            in kJ/mol
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ThermoDynamics_gibbs_energy_from_enthalpy_entropy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>gibbs_energy_from_enthalpy_entropy</td><td>delta_H, delta_S, temp</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute the change in Gibbs Free Energy, from Enthalpy and Entropy changes,
+        at the specified temperature
+
+        :param delta_H: The reaction's change in Enthalpy (from reactants to products),
+                            in kJ/mol           NOTE it's KILO-Joules
+        :param delta_S: The reaction's change in Entropy (from reactants to products),
+                            in Joules/(mol·K)   NOTE it's Joules, NOT kJ
+        :param temp:    System's temperature, in degree Kelvins
+        :return:        The reaction's change in Free Energy (from reactants to products),
+                            in kJ/mol
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ThermoDynamics_enthalpy_from_gibbs_energy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>enthalpy_from_gibbs_energy</td><td>delta_G, delta_S, temp</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute the change in Enthalpy, from changes in Gibbs Free Energy and in Entropy,
+        at the specified temperature
+
+        :param delta_G: The reaction's change in Gibbs Free Energy (from reactants to products),
+                            in kJ/mol           NOTE it's KILO-Joules
+        :param delta_S: The reaction's change in Entropy (from reactants to products),
+                            in Joules/(mol·K)   NOTE it's Joules, NOT kJ
+        :param temp:    System's temperature, in degree Kelvins
+        :return:        The reaction's change in Enthalpy (from reactants to products),
+                            in kJ/mol
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ThermoDynamics_entropy_from_gibbs_energy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>entropy_from_gibbs_energy</td><td>delta_G, delta_H, temp</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute the change in Entropy, from  changes in the Gibbs Free Energy and in Enthalpy,
+        at the specified temperature
+
+        :param delta_G: The reaction's change in Gibbs Free Energy (from reactants to products),
+                            in kJ/mol           NOTE it's KILO-Joules
+        :param delta_H: The reaction's change in Enthalpy (from reactants to products),
+                            in kJ/mol           NOTE it's KILO-Joules
+        :param temp:    System's temperature, in degree Kelvins
+        :return:        The reaction's change in Entropy (from reactants to products),
+                            in J mol-1 K-1      NOTE it's Joules, NOT kJ
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ThermoDynamics_extract_thermodynamic_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_thermodynamic_data</td><td>temp, K=None, delta_H=None, delta_S=None, delta_G=None</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Given the system temperature, and any combination of thermodynamic data,
+        verify the consistency of the given data,
+        derive whatever is missing and can be derived
+
+        :param temp:    System's temperature, in degree Kelvins
+        :param K:       [OPTIONAL] The reaction's equilibrium constant
+        :param delta_H: [OPTIONAL] The reaction's change in Enthalpy (from reactants to products),
+                            in kJ/mol           NOTE it's KILO-Joules
+        :param delta_S: [OPTIONAL] The reaction's change in Entropy (from reactants to products),
+                            in J mol-1 K-1      NOTE it's Joules, NOT kJ
+        :param delta_G: [OPTIONAL] The reaction's change in Gibbs Free Energy (from reactants to products),
+                            in kJ/mol           NOTE it's KILO-Joules
+
+        :return:        A dict with the 4 keys  "K", "delta_H", "delta_S", "delta_G";
+                            any value that wasn't passed, or derivable from the others, will be None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ThermoDynamics_relative_population_states'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>relative_population_states</td><td>delta_molar_energy :float|tuple, temp :float|tuple</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        In the presence of two states with respective energies eps_i and eps_j 
+        (given our knowledge of eps_j-eps_i),
+        use the Boltzmann distribution to determine the ratio of the populations of those state, N_i/N_j
+
+        EXAMPLE: the second state is 6 kJ/mol lower than the first state;
+                 at temp=25 C, the ratio of the populations of the 1st state and the 2nd one is
+                    relative_population_states(delta_molar_energy=-6, temp=25)
+
+        :param delta_molar_energy:  Molar energy change from state 1 to state 2 (e.g. E2 - E1)
+                                        In kJ/mol, or in pair format such as (5000, J_PER_MOL)
+        :param temp:                In degrees Kelvin, or in pair format such as (25, C)
+        :return:                    Ratio of the populations of the first state over that of the second one
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+
+
+</div>  <!-- scroll-canvas -->
+
+</body>
+</html>

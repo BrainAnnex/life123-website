@@ -1,0 +1,136 @@
+h1.class-name {
+	color: brown;
+	margin-top:40px;
+}
+
+
+table.cd-main {
+    border:1px solid #DDD;
+    border-collapse: collapse;
+    margin-top:10px;
+    margin-bottom:5px;
+}
+
+table.cd-main th {
+    background-color: #333;
+    color:#DDD;
+	font-size:20px;
+}
+
+table.cd-main td, th {
+    border:1px solid #DDD;
+    padding:15px;
+}
+
+table.cd-main td.cd-fun-name {
+    font-weight:bold;
+    color:brown;
+    font-size:30px;
+}
+
+table.cd-main td.cd-description {
+    color:#888;
+    padding-left: 0;
+}
+
+
+
+div.resources {
+    border: 1px solid #DDD; 
+    margin: 0px;
+
+    -webkit-border-radius:10px;
+    border-radius:15px;
+    
+    background-color:#EEE;
+    
+    font-family: Verdana, Arial, Helvetica, sans-serif;					
+    color: #000000; 
+    font-size:11px;
+    padding: 15px;	
+}
+
+/* For the "hello world" boxes with minimalist examples */
+div.hello-world {
+    border: 1px solid #DDD; 
+    margin: 0px;
+
+    -webkit-border-radius:10px;
+    border-radius:15px;
+    
+    background-color:#EEE;
+    
+    font-family: Verdana, Arial, Helvetica, sans-serif;					
+    color: #000000; 
+    font-size:11px;
+    padding: 15px;
+    padding-top: 0;	
+}
+
+div.hello-world  pre {
+    margin-top: 0; 
+    border: 1px solid brown; 
+    padding: 8px; 
+    background-color: white
+}
+
+
+
+/*
+  The "scroll-canvas" is the main part of the doumentation pages,
+  incl. the navbar at the top,
+  but EXCLUSIVE of the fixed left sidebar
+ */
+
+div.scroll-canvas {
+    margin-top:20px;    /* Leave space at the top for the fixed status bar, plus a small extra (+1) */
+	margin-left:22%;    /* It needs to match the width of the "sidebar-left" element */
+	width:77.9%;        /* 0.1% smaller to avoid a wasteful horiz scrollbar if there's a vertical one */
+}
+
+
+/* LEFT SIDEBAR (used to host the Table of Contents)
+ */
+
+div.sidebar-left {              /* LEFT sidebar */
+	box-sizing: border-box;     /* The assigned width will now incorporate padding and border */
+	position:fixed;
+	top:20px;
+	left:0;
+	width:22%;                  /* It needs to match the left margin of the "scroll-canvas" element */
+	background:#e4dcdc;                 
+	border-right:1px solid #d5d2d0;
+	border-bottom:1px solid #0084AD;    /* Light blue */
+
+	overflow:auto;
+	max-height:100%;
+
+	font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+	font-size: 11px;
+	line-height: 20px;
+	color: #333;
+	padding-left:3px;
+}
+
+
+/* Hyperlink styles for the sidebar-left */
+
+div.sidebar-left  a:link  {
+	color:#222;					/* Dark gray */
+	text-decoration:none;
+}
+
+div.sidebar-left  a:visited  {
+	color:#222;
+	text-decoration:none;
+}
+
+div.sidebar-left  a:hover {
+	color:red;
+	text-decoration:none;
+}
+
+div.sidebar-left  a:active {
+	color:red;
+	text-decoration:none;
+}

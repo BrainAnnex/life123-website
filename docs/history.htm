@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life123 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../common.css">
+    <link rel="stylesheet" type="text/css" href="docs.css">
+</head>
+
+<body>
+
+<div class='navmenu-header'>
+    <span style='font-weight:bold'><a href='/guide' title='Life123 Guide'>Life123 Guide</a></span>
+    <a style='margin-left:100px' href='#'>^TOP</a> 
+</div>
+
+
+<div class="scroll-canvas">
+
+
+
+<h1>History &ndash; Reference Guide</h1>
+
+
+<p>
+<i>This guide is for versions 1.0.0<b>rc.6<sup>+</sup></b> (Release Candidate)</i>
+</p>
+
+
+<p style="margin-top:30px; font-size:24px">
+<a href="https://github.com/BrainAnnex/life123/blob/main/life123/history.py" target="_blank">Source code</a>
+</p>
+
+
+
+<div class='sidebar-left'>
+
+    <br><a href='#History' style='font-weight:bold; font-size:18px'>Class History</a><br>
+    <a href='#History_is_enabled' style='margin-left:40px'>is_enabled</a><br>
+    <a href='#History_get_history' style='margin-left:40px'>get_history</a><br>
+    <a href='#History_enable_history_common' style='margin-left:40px'>enable_history_common</a><br>
+    <a href='#History_disable_history' style='margin-left:40px'>disable_history</a><br>
+    <a href='#History_to_capture' style='margin-left:40px'>to_capture</a><br>
+    <a href='#History_start_csv_log' style='margin-left:40px'>start_csv_log</a><br>
+    <a href='#History_save_snapshot_common' style='margin-left:40px'>save_snapshot_common</a><br>
+    <a href='#History_set_caption_last_snapshot' style='margin-left:40px'>set_caption_last_snapshot</a><br>
+
+    <br><a href='#HistoryBinConcentration' style='font-weight:bold; font-size:18px'>Class HistoryBinConcentration</a><br>
+    <a href='#HistoryBinConcentration___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#HistoryBinConcentration_enable_history' style='margin-left:40px'>enable_history</a><br>
+    <a href='#HistoryBinConcentration_save_snapshot' style='margin-left:40px'>save_snapshot</a><br>
+    <a href='#HistoryBinConcentration_bin_history_size' style='margin-left:40px'>bin_history_size</a><br>
+    <a href='#HistoryBinConcentration_bin_history' style='margin-left:40px'>bin_history</a><br>
+
+    <br><a href='#HistoryReactionRate' style='font-weight:bold; font-size:18px'>Class HistoryReactionRate</a><br>
+    <a href='#HistoryReactionRate___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#HistoryReactionRate_enable_history' style='margin-left:40px'>enable_history</a><br>
+    <a href='#HistoryReactionRate_save_snapshot' style='margin-left:40px'>save_snapshot</a><br>
+
+    <br><a href='#HistoryUniformConcentration' style='font-weight:bold; font-size:18px'>Class HistoryUniformConcentration</a><br>
+    <a href='#HistoryUniformConcentration___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#HistoryUniformConcentration_enable_history' style='margin-left:40px'>enable_history</a><br>
+    <a href='#HistoryUniformConcentration_save_snapshot' style='margin-left:40px'>save_snapshot</a><br>
+
+<br>
+</div>    <!-- sidebar-left -->
+
+
+
+
+<a name='History'></a>
+<h1 class='class-name'>Class History</h1>
+<pre>
+        For the management of historical data of various types,
+        each of which relies on a child class.
+        This base (parent) class is NOT meant for the end user
+        - and should NOT be directly instantiated;
+        it provides common properties and methods.
+
+        :param active:      Flag indicating whether the history is enabled
+        :param chem_labels: List of chemicals for which history is to be kept; use None to mean all
+        :param frequency:   How many simulation cycles to wait until taking another data snapshot
+        </pre>
+
+
+<a name='History_is_enabled'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>is_enabled</td><td></td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return True if the history-keeping is enabled
+
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='History_get_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_history</td><td></td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :return:    Object of one of the following types:
+                        CollectionTabular, CollectionArray, Collection
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='History_enable_history_common'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>enable_history_common</td><td>frequency=1, chem_labels=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Activate the keeping of historical data (the specifics
+        will depend on the child class)
+
+        :param frequency:   How many simulation cycles to wait until taking another data snapshot
+        :param chem_labels:
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='History_disable_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>disable_history</td><td></td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Inactivate any further captures related to this history.
+        Nothing is deleted: neither the history nor its parameters;
+        this history-keeping may later be resumed (possibly with different parameters)
+        by a call to enable_history()
+
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='History_to_capture'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>to_capture</td><td>step_count=None, extra=False</td><td>bool</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return True if various criteria indicate that a snapshot should be taken at the give step_count;
+        False otherwise
+
+        Note that when step_count is 0 there's no capture, unless the frequency is 1
+
+        :param step_count:  None means always capture
+        :param extra:       [OPTIONAL] If True, it means that this is a special extra capture;
+                                the capture frequency will NOT considered in the
+                                decision about saving it, but an extra check will be performed
+                                to make sure it's not a duplicate of the earlier capture
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='History_start_csv_log'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>start_csv_log</td><td>log_file :str</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Register the specified filename for all future CSV logs.
+        Any existing file by that name will get over-written.
+
+        :param log_file:Name of a file to use for the CSV logs
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='History_save_snapshot_common'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>save_snapshot_common</td><td>system_time, data_snapshot, step_count=None, caption=""</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :param system_time:
+        :param data_snapshot:   Data format will vary in different child classes
+        :param step_count:
+        :param caption:         [OPTIONAL] String to save alongside this snapshot; if not provided,
+                                    the object property self.initial_caption is used, if that was set
+        :return:                The caption that was actually used
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='History_set_caption_last_snapshot'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_caption_last_snapshot</td><td>caption</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Add a caption to the very last entry in the system history.
+        No action taken is caption is None
+
+        :param caption:
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><br><hr><a name='HistoryBinConcentration'></a>
+<h1 class='class-name'>Class HistoryBinConcentration</h1>
+<pre>
+    For the management of historical data for bin concentrations
+    </pre>
+
+
+<a name='HistoryBinConcentration___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>bins=None, *args, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :param bins:    List of bin addresses for which history is to be kept; use None to mean all
+        :param args:
+        :param kwargs:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='HistoryBinConcentration_enable_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>enable_history</td><td>frequency=1, chem_labels=None, bins=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Request history capture, with the specified parameters.
+        If history was already enabled, this function can be used to alter its capture parameters.
+
+        :param frequency:   [OPTIONAL] How many simulation cycles to wait until taking another data snapshot
+        :param chem_labels: [OPTIONAL] List of chemicals to include in the history;
+                                if None (default), include them all.
+        :param bins:        [OPTIONAL] Bin address, or list of them;
+                                if None (default), include them all.
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='HistoryBinConcentration_save_snapshot'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>save_snapshot</td><td>system_time, data_snapshot, step_count=None, caption=""</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+           EXAMPLE of data_snapshot (for 1D) systems:
+                { 5: {"A": 1.3, "B": 3.9},
+                  8: {"A": 4.6, "B": 2.7}
+                }
+
+           EXAMPLE of data_snapshot (for 2D) systems:
+                { (0,0): {"A": 1.3, "B": 3.9},
+                  (3,5): {"A": 4.6, "B": 2.7}
+                }
+        :param system_time:     The time of this data snapshot
+        :param data_snapshot:
+        :param step_count:
+        :param caption:         [OPTIONAL] String to save alongside this snapshot
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='HistoryBinConcentration_bin_history_size'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>bin_history_size</td><td></td><td>int</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the number of data points in the history kept so far
+
+        :return:    An integer
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='HistoryBinConcentration_bin_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>bin_history</td><td>bin_address, include_captions=False, downsize=1</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the history at the given bin, as a Pandas dataframe.
+        The first column is "SYSTEM TIME", and the other ones are the various chemicals for which
+        history had been enabled.
+        If no historical data is located, an informational string is returned instead
+
+        :param bin_address:         A single bin address.  EXAMPLES, in 1D:  8   In 2D :  (3,3)
+        :param include_captions:    [OPTIONAL] If True, the captions are returned as an extra "caption" column at the end
+        :param downsize:            [OPTIONAL] Pare down the returned history.
+                                        If different from 1, include only every n-th entry, where n = downsize,
+                                        starting with the initial (0-th) one.  The final row is also always included, regardless.
+                                        Note: handy when the user unwisely collected an excessive amount of history!
+        :return:                    A Pandas data frame,
+                                        or a string with diagnostic suggestions if no historical data is present
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><br><hr><a name='HistoryReactionRate'></a>
+<h1 class='class-name'>Class HistoryReactionRate</h1>
+<pre>
+    For the management of historical reaction-rate data for Uniform Compartments
+    </pre>
+
+
+<a name='HistoryReactionRate___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>rxns=None, *args, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :param rxns:    List of reactions (identified by their index) for which history is to be kept;
+                            use None to mean all
+        :param args:
+        :param kwargs:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='HistoryReactionRate_enable_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>enable_history</td><td>frequency=1, chem_labels=None, rxns=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Request history capture, with the specified parameters.
+        If history was already enabled, this function can be used to alter its capture parameters.
+
+        :param frequency:   [OPTIONAL] How many simulation cycles to wait until taking another data snapshot
+        :param chem_labels: [OPTIONAL] List of chemicals to include in the history;
+                                if None (default), include them all.
+        :param rxns:
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='HistoryReactionRate_save_snapshot'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>save_snapshot</td><td>system_time, data_snapshot, step_count=None, caption=""</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+           EXAMPLE of data_snapshot:
+                {"rxn1_rate": 6.3, "rxn2_rate": 14.3}
+
+        :param system_time:
+        :param data_snapshot:
+        :param step_count:
+        :param caption:         [OPTIONAL] String to save alongside this snapshot
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><br><hr><a name='HistoryUniformConcentration'></a>
+<h1 class='class-name'>Class HistoryUniformConcentration</h1>
+<pre>
+    For the management of historical concentration data for Uniform Compartments
+    </pre>
+
+
+<a name='HistoryUniformConcentration___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>*args, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :param args:
+        :param kwargs:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='HistoryUniformConcentration_enable_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>enable_history</td><td>frequency=1, chem_labels=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Request history capture, with the specified parameters.
+        If history was already enabled, this function can be used to alter its capture parameters.
+
+        :param frequency:   [OPTIONAL] How many simulation cycles to wait until taking another data snapshot
+        :param chem_labels: [OPTIONAL] List of chemicals to include in the history;
+                                if None (default), include them all.
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='HistoryUniformConcentration_save_snapshot'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>save_snapshot</td><td>system_time, data_snapshot, step_count=None, caption=""</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :param system_time:
+        :param data_snapshot:   EXAMPLE: {"A": 1.3, "B": 4.9}
+        :param step_count:
+        :param caption:         [OPTIONAL] String to save alongside this snapshot
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+
+</div>  <!-- scroll-canvas -->
+
+</body>
+</html>

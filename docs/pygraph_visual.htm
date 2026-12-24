@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life123 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../common.css">
+    <link rel="stylesheet" type="text/css" href="docs.css">
+</head>
+
+<body>
+
+<div class='navmenu-header'>
+    <span style='font-weight:bold'><a href='/guide' title='Life123 Guide'>Life123 Guide</a></span>
+    <a style='margin-left:100px' href='#'>^TOP</a> 
+</div>
+
+
+<div class="scroll-canvas">
+
+
+
+<h1>PyGraphVisual &ndash; Reference Guide</h1>
+
+
+<p>
+<i>This guide is for versions 1.0 Release Candidate 0+</i>
+</p>
+
+
+<p style="margin-top:30px; font-size:24px">
+<a href="https://github.com/BrainAnnex/life123/blob/main/life123/visualization/py_graph_visual.py" target="_blank">Source code</a>
+</p>
+
+
+
+
+<div class='sidebar-left'>
+
+    <br><a href='#PyGraphVisual' style='font-weight:bold; font-size:18px'>Class PyGraphVisual</a><br>
+    <a href='#PyGraphVisual___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#PyGraphVisual___str__' style='margin-left:40px'>__str__</a><br>
+    <a href='#PyGraphVisual_serialize' style='margin-left:40px'>serialize</a><br>
+    <a href='#PyGraphVisual_get_graph_data' style='margin-left:40px'>get_graph_data</a><br>
+    <a href='#PyGraphVisual_add_node' style='margin-left:40px'>add_node</a><br>
+    <a href='#PyGraphVisual_add_edge' style='margin-left:40px'>add_edge</a><br>
+    <a href='#PyGraphVisual_assign_caption' style='margin-left:40px'>assign_caption</a><br>
+    <a href='#PyGraphVisual_assign_color_mapping' style='margin-left:40px'>assign_color_mapping</a><br>
+    <a href='#PyGraphVisual_prepare_graph' style='margin-left:40px'>prepare_graph</a><br>
+    <a href='#PyGraphVisual_link_node_groups' style='margin-left:40px'>link_node_groups</a><br>
+
+<br>
+</div>    <!-- sidebar-left -->
+
+
+
+
+<a name='PyGraphVisual'></a>
+<h1 class='class-name'>Class PyGraphVisual</h1>
+<pre>
+    Facilitate data preparation for graph visualization using the Cytoscape.js library
+    </pre>
+
+
+<a name='PyGraphVisual___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>db=None</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre></pre>
+</td>
+</tr>
+</table>
+
+<a name='PyGraphVisual___str__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__str__</td><td>self</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return an overview description of this object
+
+        :return:    A string with a description of this object
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='PyGraphVisual_serialize'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>serialize</td><td>self</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Extract and return a dict of relevent data from this object
+
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+<a name='PyGraphVisual_get_graph_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_graph_data</td><td>self</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a data dictionary with all the relevant visualization info
+        (typically, to pass to the front-end, for eventual use by the Cytoscape.js library)
+
+        :return:    A dict with 3 keys - "structure", "color_mapping" and "caption_mapping"
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='PyGraphVisual_add_node'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>add_node</td><td>node_id :Union[int,str], labels="", data=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Prepare and store the data for 1 node, in a format expected by the visualization front-end
+
+        EXAMPLE:    {'id': 1, 'name': 'Julian', 'labels': ['PERSON']}
+
+        :param node_id:         Either an integer or a string to uniquely identify this node in the graph;
+                                    it will be used to specify the start/end nodes of edges.
+                                    Typically, use either the internal database ID, or some URI
+                                    Records with a duplicate node_id are silently disregarded
+        :param labels:          A string, or list of strings, with the node's label(s) used in the graph database;
+                                    if not used, pass an empty string
+        :param data:            A dict with all other node data not already specified in any of the other arguments
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='PyGraphVisual_add_edge'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>add_edge</td><td>from_node :Union[str, int], to_node :Union[str, int],
+                 name :str, edge_id=None, data=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Prepare and store the data for 1 edge, in a format expected by the visualization front-end.
+
+        EXAMPLE:   {'name': 'OWNS', 'source': 1, 'target': 2, 'id': 'edge-1'}
+
+        Note that 'id', in this context, is whatever we pass to the visualization module for the nodes;
+        not necessarily related to the internal database ID's
+
+        :param from_node:   Integer or a string uniquely identify the "id" of the node where the edge originates
+        :param to_node:     Integer or a string uniquely identify the "id" of the node where the edge ends
+        :param name:        Name of the relationship
+        :param edge_id:     (OPTIONAL)  If not provided, strings such as "edge-123" are used,
+                                        with auto-generated consecutive integers
+        :param data:        A dict with all other node data not already specified in any of the other arguments
+
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='PyGraphVisual_assign_caption'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>assign_caption</td><td>label :str, caption="name"</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Assign and store a mapping from label name to caption (name of field to use on the display)
+
+        EXAMPLES:   assign_caption(label='PERSON', caption='name')
+                    assign_caption(label='CAR', caption='color')
+
+        :param label:   The name of a node label
+        :param caption: The name of the node field to use on the display (by default, "name")
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='PyGraphVisual_assign_color_mapping'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>assign_color_mapping</td><td>label :str, color :str</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Assign and store a mapping from label name to color to use for nodes having that label
+
+        :param label:   The name of a node label
+        :param color:   The name (hex string or standard CSS name) of the color to use on the display
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='PyGraphVisual_prepare_graph'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>prepare_graph</td><td>result_dataset :[dict], add_edges=True</td><td>[int]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Given a list of dictionary data about graph-database nodes - for example,
+        as returned by NeoAccess.get_nodes() - construct and save visualization data for them.
+
+        Each dictionary entry is expected to have a key named "internal_id";
+        if not present, it will be silently ignored.
+        Though not required, a key named "neo4j_labels" is typically present as well.
+
+        :param result_dataset:  A list of dictionary data about graph-database nodes
+        :param add_edges:       If True, all existing edges among the displayed nodes
+                                    will also be part of the visualization
+        :return:                A list of integers with the internal databased IDs
+                                    of all the nodes added to the graph structure
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='PyGraphVisual_link_node_groups'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>link_node_groups</td><td>group1 :[int], group2 :[int]</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Search the database for any edges from any of the nodes in the 1st group, to any node in the 2nd group.
+        Any located edge will be added to the visualization data stored in this object
+
+        :param group1:  List of integers with the internal databased IDs of the 1st group of nodes
+        :param group2:  List of integers with the internal databased IDs of the 2nd group of nodes
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+
+
+
+</div>  <!-- scroll-canvas -->
+
+</body>
+</html>

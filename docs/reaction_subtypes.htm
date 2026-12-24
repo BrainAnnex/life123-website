@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life123 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../common.css">
+    <link rel="stylesheet" type="text/css" href="docs.css">
+</head>
+
+<body>
+
+<div class='navmenu-header'>
+    <span style='font-weight:bold'><a href='/guide' title='Life123 home'>Life123 Guide</a></span>
+    <a style='margin-left:100px' href='#'>^TOP</a> 
+</div>
+
+
+
+<div class="scroll-canvas">
+
+
+
+<h1>Various Subtypes of Reactions &ndash; Reference Guide</h1>
+
+<p>
+<i>This guide is for versions 1.0.0<b>rc.8+</b> (Release Candidate)</i>
+</p>
+
+
+<br>
+<p>
+    7 classes: ReactionCommon, ReactionElementary, ReactionUnimolecular, 
+    ReactionSynthesis, ReactionDecomposition, ReactionEnzyme, ReactionGeneric
+    <br><br>
+    The objects from those classes are managed by the class <a href="reaction_registry.htm">ReactionRegistry</a>.
+</p>
+<br>
+
+
+
+<p style="margin-top:30px; font-size:22px">
+<a href="https://github.com/BrainAnnex/life123/blob/main/life123/reactions.py" target="_blank">Source code</a>
+</p>
+
+
+
+
+
+
+<div class='sidebar-left'>
+
+    <br><a href='#ReactionCommon' style='font-weight:bold; font-size:18px'>Class ReactionCommon</a><br>
+    <a href='#ReactionCommon___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#ReactionCommon_describe' style='margin-left:40px'>describe</a><br>
+    <a href='#ReactionCommon_extract_reactants' style='margin-left:40px'>extract_reactants</a><br>
+    <a href='#ReactionCommon_extract_products' style='margin-left:40px'>extract_products</a><br>
+    <a href='#ReactionCommon_extract_reactant_labels' style='margin-left:40px'>extract_reactant_labels</a><br>
+    <a href='#ReactionCommon_extract_product_labels' style='margin-left:40px'>extract_product_labels</a><br>
+    <a href='#ReactionCommon_extract_reactants_formula' style='margin-left:40px'>extract_reactants_formula</a><br>
+    <a href='#ReactionCommon_extract_products_formula' style='margin-left:40px'>extract_products_formula</a><br>
+    <a href='#ReactionCommon_extract_chemicals_in_reaction' style='margin-left:40px'>extract_chemicals_in_reaction</a><br>
+    <a href='#ReactionCommon_step_simulation' style='margin-left:40px'>step_simulation</a><br>
+    <a href='#ReactionCommon_reaction_details' style='margin-left:40px'>reaction_details</a><br>
+    <a href='#ReactionCommon_extract_stoichiometry' style='margin-left:40px'>extract_stoichiometry</a><br>
+    <a href='#ReactionCommon_extract_chem_label' style='margin-left:40px'>extract_chem_label</a><br>
+
+    <br><a href='#ReactionElementary' style='font-weight:bold; font-size:18px'>Class ReactionElementary</a><br>
+    <a href='#ReactionElementary___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#ReactionElementary_equilibrium_constant_from_kinetic_data' style='margin-left:40px'>equilibrium_constant_from_kinetic_data</a><br>
+    <a href='#ReactionElementary_set_rate_constants_from_equilibrium_constant' style='margin-left:40px'>set_rate_constants_from_equilibrium_constant</a><br>
+    <a href='#ReactionElementary_extract_rxn_properties' style='margin-left:40px'>extract_rxn_properties</a><br>
+    <a href='#ReactionElementary_set_thermodynamic_data' style='margin-left:40px'>set_thermodynamic_data</a><br>
+    <a href='#ReactionElementary_extract_forward_rate' style='margin-left:40px'>extract_forward_rate</a><br>
+    <a href='#ReactionElementary_extract_reverse_rate' style='margin-left:40px'>extract_reverse_rate</a><br>
+    <a href='#ReactionElementary_extract_equilibrium_constant' style='margin-left:40px'>extract_equilibrium_constant</a><br>
+    <a href='#ReactionElementary_extract_intermediate' style='margin-left:40px'>extract_intermediate</a><br>
+
+    <br><a href='#ReactionUnimolecular' style='font-weight:bold; font-size:18px'>Class ReactionUnimolecular</a><br>
+    <a href='#ReactionUnimolecular___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#ReactionUnimolecular_describe' style='margin-left:40px'>describe</a><br>
+    <a href='#ReactionUnimolecular_extract_reactant_labels' style='margin-left:40px'>extract_reactant_labels</a><br>
+    <a href='#ReactionUnimolecular_extract_reactants' style='margin-left:40px'>extract_reactants</a><br>
+    <a href='#ReactionUnimolecular_extract_reactants_formula' style='margin-left:40px'>extract_reactants_formula</a><br>
+    <a href='#ReactionUnimolecular_extract_product_labels' style='margin-left:40px'>extract_product_labels</a><br>
+    <a href='#ReactionUnimolecular_extract_products' style='margin-left:40px'>extract_products</a><br>
+    <a href='#ReactionUnimolecular_extract_products_formula' style='margin-left:40px'>extract_products_formula</a><br>
+    <a href='#ReactionUnimolecular_extract_chemicals_in_reaction' style='margin-left:40px'>extract_chemicals_in_reaction</a><br>
+    <a href='#ReactionUnimolecular_reaction_quotient' style='margin-left:40px'>reaction_quotient</a><br>
+    <a href='#ReactionUnimolecular_determine_reaction_rate' style='margin-left:40px'>determine_reaction_rate</a><br>
+    <a href='#ReactionUnimolecular_step_simulation' style='margin-left:40px'>step_simulation</a><br>
+    <a href='#ReactionUnimolecular_find_equilibrium_conc' style='margin-left:40px'>find_equilibrium_conc</a><br>
+
+    <br><a href='#ReactionSynthesis' style='font-weight:bold; font-size:18px'>Class ReactionSynthesis</a><br>
+    <a href='#ReactionSynthesis___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#ReactionSynthesis_describe' style='margin-left:40px'>describe</a><br>
+    <a href='#ReactionSynthesis_extract_reactant_labels' style='margin-left:40px'>extract_reactant_labels</a><br>
+    <a href='#ReactionSynthesis_extract_reactants' style='margin-left:40px'>extract_reactants</a><br>
+    <a href='#ReactionSynthesis_extract_reactants_formula' style='margin-left:40px'>extract_reactants_formula</a><br>
+    <a href='#ReactionSynthesis_extract_product_labels' style='margin-left:40px'>extract_product_labels</a><br>
+    <a href='#ReactionSynthesis_extract_products' style='margin-left:40px'>extract_products</a><br>
+    <a href='#ReactionSynthesis_extract_products_formula' style='margin-left:40px'>extract_products_formula</a><br>
+    <a href='#ReactionSynthesis_extract_chemicals_in_reaction' style='margin-left:40px'>extract_chemicals_in_reaction</a><br>
+    <a href='#ReactionSynthesis_reaction_quotient' style='margin-left:40px'>reaction_quotient</a><br>
+    <a href='#ReactionSynthesis_determine_reaction_rate' style='margin-left:40px'>determine_reaction_rate</a><br>
+    <a href='#ReactionSynthesis_step_simulation' style='margin-left:40px'>step_simulation</a><br>
+    <a href='#ReactionSynthesis_find_equilibrium_conc' style='margin-left:40px'>find_equilibrium_conc</a><br>
+
+    <br><a href='#ReactionDecomposition' style='font-weight:bold; font-size:18px'>Class ReactionDecomposition</a><br>
+    <a href='#ReactionDecomposition___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#ReactionDecomposition_describe' style='margin-left:40px'>describe</a><br>
+    <a href='#ReactionDecomposition_extract_reactant_labels' style='margin-left:40px'>extract_reactant_labels</a><br>
+    <a href='#ReactionDecomposition_extract_reactants' style='margin-left:40px'>extract_reactants</a><br>
+    <a href='#ReactionDecomposition_extract_reactants_formula' style='margin-left:40px'>extract_reactants_formula</a><br>
+    <a href='#ReactionDecomposition_extract_product_labels' style='margin-left:40px'>extract_product_labels</a><br>
+    <a href='#ReactionDecomposition_extract_products' style='margin-left:40px'>extract_products</a><br>
+    <a href='#ReactionDecomposition_extract_products_formula' style='margin-left:40px'>extract_products_formula</a><br>
+    <a href='#ReactionDecomposition_extract_chemicals_in_reaction' style='margin-left:40px'>extract_chemicals_in_reaction</a><br>
+    <a href='#ReactionDecomposition_reaction_quotient' style='margin-left:40px'>reaction_quotient</a><br>
+    <a href='#ReactionDecomposition_determine_reaction_rate' style='margin-left:40px'>determine_reaction_rate</a><br>
+    <a href='#ReactionDecomposition_step_simulation' style='margin-left:40px'>step_simulation</a><br>
+    <a href='#ReactionDecomposition_find_equilibrium_conc' style='margin-left:40px'>find_equilibrium_conc</a><br>
+
+    <br><a href='#ReactionEnzyme' style='font-weight:bold; font-size:18px'>Class ReactionEnzyme</a><br>
+    <a href='#ReactionEnzyme___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#ReactionEnzyme_describe' style='margin-left:40px'>describe</a><br>
+    <a href='#ReactionEnzyme_extract_reactant_labels' style='margin-left:40px'>extract_reactant_labels</a><br>
+    <a href='#ReactionEnzyme_extract_reactants' style='margin-left:40px'>extract_reactants</a><br>
+    <a href='#ReactionEnzyme_extract_reactants_formula' style='margin-left:40px'>extract_reactants_formula</a><br>
+    <a href='#ReactionEnzyme_extract_intermediate' style='margin-left:40px'>extract_intermediate</a><br>
+    <a href='#ReactionEnzyme_extract_product_labels' style='margin-left:40px'>extract_product_labels</a><br>
+    <a href='#ReactionEnzyme_extract_products' style='margin-left:40px'>extract_products</a><br>
+    <a href='#ReactionEnzyme_extract_products_formula' style='margin-left:40px'>extract_products_formula</a><br>
+    <a href='#ReactionEnzyme_extract_chemicals_in_reaction' style='margin-left:40px'>extract_chemicals_in_reaction</a><br>
+    <a href='#ReactionEnzyme_extract_rxn_properties' style='margin-left:40px'>extract_rxn_properties</a><br>
+    <a href='#ReactionEnzyme_compute_vmax' style='margin-left:40px'>compute_vmax</a><br>
+    <a href='#ReactionEnzyme_compute_rate' style='margin-left:40px'>compute_rate</a><br>
+    <a href='#ReactionEnzyme_compute_rate_morrison' style='margin-left:40px'>compute_rate_morrison</a><br>
+    <a href='#ReactionEnzyme_compute_k1_forward' style='margin-left:40px'>compute_k1_forward</a><br>
+    <a href='#ReactionEnzyme_compute_k1_reverse' style='margin-left:40px'>compute_k1_reverse</a><br>
+    <a href='#ReactionEnzyme_min_k1_forward' style='margin-left:40px'>min_k1_forward</a><br>
+    <a href='#ReactionEnzyme_set_thermodynamic_data' style='margin-left:40px'>set_thermodynamic_data</a><br>
+    <a href='#ReactionEnzyme_step_simulation' style='margin-left:40px'>step_simulation</a><br>
+
+    <br><a href='#ReactionGeneric' style='font-weight:bold; font-size:18px'>Class ReactionGeneric</a><br>
+    <a href='#ReactionGeneric___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#ReactionGeneric_extract_forward_rate' style='margin-left:40px'>extract_forward_rate</a><br>
+    <a href='#ReactionGeneric_extract_reverse_rate' style='margin-left:40px'>extract_reverse_rate</a><br>
+    <a href='#ReactionGeneric_extract_rxn_properties' style='margin-left:40px'>extract_rxn_properties</a><br>
+    <a href='#ReactionGeneric_extract_intermediate' style='margin-left:40px'>extract_intermediate</a><br>
+    <a href='#ReactionGeneric_set_macro_enzyme' style='margin-left:40px'>set_macro_enzyme</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>READ RXN DATA:</span><br>
+    <a href='#ReactionGeneric_extract_reactants' style='margin-left:40px'>extract_reactants</a><br>
+    <a href='#ReactionGeneric_extract_reactants_formula' style='margin-left:40px'>extract_reactants_formula</a><br>
+    <a href='#ReactionGeneric_extract_products' style='margin-left:40px'>extract_products</a><br>
+    <a href='#ReactionGeneric_extract_products_formula' style='margin-left:40px'>extract_products_formula</a><br>
+    <a href='#ReactionGeneric_unpack_for_dynamics' style='margin-left:40px'>unpack_for_dynamics</a><br>
+    <a href='#ReactionGeneric_extract_chemicals_in_reaction' style='margin-left:40px'>extract_chemicals_in_reaction</a><br>
+    <a href='#ReactionGeneric_extract_reactant_labels' style='margin-left:40px'>extract_reactant_labels</a><br>
+    <a href='#ReactionGeneric_extract_product_labels' style='margin-left:40px'>extract_product_labels</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>DESCRIBE DATA:</span><br>
+    <a href='#ReactionGeneric_describe' style='margin-left:40px'>describe</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>ANALYSIS:</span><br>
+    <a href='#ReactionGeneric_reaction_quotient' style='margin-left:40px'>reaction_quotient</a><br>
+    <a href='#ReactionGeneric_set_rate_function' style='margin-left:40px'>set_rate_function</a><br>
+    <a href='#ReactionGeneric_set_thermodynamic_data' style='margin-left:40px'>set_thermodynamic_data</a><br>
+    <a href='#ReactionGeneric_determine_reaction_rate' style='margin-left:40px'>determine_reaction_rate</a><br>
+    <a href='#ReactionGeneric_set_rate_constants_from_equilibrium_constant' style='margin-left:40px'>set_rate_constants_from_equilibrium_constant</a><br>
+    <a href='#ReactionGeneric_step_simulation' style='margin-left:40px'>step_simulation</a><br>
+    <a href='#ReactionGeneric_find_equilibrium_conc' style='margin-left:40px'>find_equilibrium_conc</a><br>
+
+<br>
+</div>    <!-- sidebar-left -->
+
+
+
+
+<a name='ReactionCommon'></a>
+<h1 class='class-name'>Class ReactionCommon</h1>
+<pre>
+    Foundational base class for ALL individual reactions.
+
+    Typically NOT instantiated by the user.
+
+    Individual reactions classes need to provide the following methods:
+
+        extract_stoichiometry()
+        extract_chem_label()
+
+        reaction_details()
+        extract_intermediate()
+        extract_rxn_properties()
+        set_thermodynamic_data()
+        extract_forward_rate()
+        extract_reverse_rate()
+        extract_equilibrium_constant()
+
+        describe()
+
+        extract_reactant_labels()
+        extract_reactants()
+
+        extract_product_labels()
+        extract_products()
+
+        extract_chemicals_in_reaction()
+
+        extract_rxn_properties()     A dict
+
+        step_simulation()
+    </pre>
+
+
+<a name='ReactionCommon___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>active=True, temp=None</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        :param active:  [NOT YET IMPLEMENTED] If False, the reaction is regarded as inactive
+        :param temp:    In Kelvins
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionCommon_describe'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>describe</td><td>*args, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre></pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionCommon_extract_reactants'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactants</td><td>*args, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre></pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionCommon_extract_products'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_products</td><td>*args, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre></pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionCommon_extract_reactant_labels'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactant_labels</td><td>*args, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre></pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionCommon_extract_product_labels'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_product_labels</td><td>*args, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre></pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionCommon_extract_reactants_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactants_formula</td><td>*args, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre></pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionCommon_extract_products_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_products_formula</td><td>*args, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre></pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionCommon_extract_chemicals_in_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_chemicals_in_reaction</td><td>*args, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre></pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionCommon_step_simulation'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>step_simulation</td><td>*args, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre></pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionCommon_reaction_details'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>reaction_details</td><td>rxn_properties :dict</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with some details about the parameters of this reaction,
+        contained in the passed dictionary
+
+        :param rxn_properties:  A dictionary with numerical properties of interest for the reaction
+                                    EXAMPLE: {'kF': 3.0, 'kR': 2.0, 'delta_G': 1.2345, 'K': 1.5}
+
+        :return:                A string with some details about the parameters of this reaction
+                                    EXAMPLE: "  (kF = 3 | kR = 2 | delta_G = 1.2345 kJ/mol | Temp = 25 C)"
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionCommon_extract_stoichiometry'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_stoichiometry</td><td>term :(int, str)</td><td>int</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the stoichiometry coefficient, from a reaction "TERM"
+
+        :param term:    A pair (int, str) representing a reaction term
+        :return:        An integer with the stoichiometry coefficient
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionCommon_extract_chem_label'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_chem_label</td><td>term :(int, str)</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the label of the chemical species, from a reaction "TERM"
+
+        :param term:    A pair (int, str) representing a reaction term
+        :return:        The name of the chemical species in the term
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><br><br><hr><a name='ReactionElementary'></a>
+<h1 class='class-name'>Class ReactionElementary</h1>
+<pre>
+    Base class for all reactions that can be modeled kinetically as happening in 1 step
+    (i.e. with no intermediaries).
+
+    Typically NOT instantiated by the user.
+    </pre>
+
+
+<a name='ReactionElementary___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>reversible=True, kF=None, kR=None,
+                 delta_H=None, delta_S=None, delta_G=None, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        :param reversible:  [OPTIONAL] Boolean indicating whether the reaction is reversible.  Default: True
+        :param kF:          [OPTIONAL] Forward reaction rate constant
+        :param kR:          [OPTIONAL] Reverse reaction rate constant
+        :param delta_H:     [OPTIONAL] Change in Enthalpy (from reactants to products), in kJ/mol
+        :param delta_S:     [OPTIONAL] Change in Entropy (from reactants to products), in Joules/(mol·K)
+        :param delta_G:     [OPTIONAL] Change in Free Energy (from reactants to products), in kJ/mol
+
+        :param kwargs:      Other named arguments to pass thru to the parent class
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionElementary_equilibrium_constant_from_kinetic_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>equilibrium_constant_from_kinetic_data</td><td>K=None, kF=None, kR=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        True for Elementary reactions
+        (and, more generally, for any reaction that follows mass-action kinetics)
+
+        :param K:   The reaction's equilibrium constant
+        :param kF:  The forward reaction's reaction rate constant
+        :param kR:  The reverse reaction's reaction rate constant
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionElementary_set_rate_constants_from_equilibrium_constant'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_rate_constants_from_equilibrium_constant</td><td>K</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Set, as needed, a missing reaction rate constant (kF or kR)
+        from the other one and the given equilibrium constant K.
+        If all values already exist, and an inconsistency is detected, an Exception will be raised.
+
+        Note: the reaction's equilibrium constant and its kinetic rate constants are
+              in the relationship K = kF / kR for any
+              (and, more generally, for any reaction that follows mass-action kinetics)
+
+        :param K:   The reaction's equilibrium constant
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionElementary_extract_rxn_properties'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_rxn_properties</td><td></td><td>{}</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Create a dictionary with the numerical properties of the given reaction
+        (skipping any lists or None values)
+        Possible values include:
+            forward and reverse reaction rates, ΔH, ΔS, ΔG, K (equilibrium constant)
+
+        :return:    EXAMPLE: {'kF': 3.0, 'kR': 2.0, 'delta_G': -1005.1305052750387, 'K': 1.5}
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionElementary_set_thermodynamic_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_thermodynamic_data</td><td>temp :float</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Set all the thermodynamic data derivable from the given temperature,
+        and all previously passed kinetic and thermodynamic data.
+        Raise an Exception if any inconsistency is detected.
+
+        :param temp:    System temperature in Kelvins.  For now, assumed constant everywhere,
+                            and unvarying (or very slowly varying).
+                            If the temp gradually changes, periodically call this method.
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionElementary_extract_forward_rate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_forward_rate</td><td></td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :return:    The value of the forward rate constant for this reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionElementary_extract_reverse_rate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reverse_rate</td><td></td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :return:    The value of the reverse (back) rate constant for this reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionElementary_extract_equilibrium_constant'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_equilibrium_constant</td><td></td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :return:    The value of the equilibrium constant for this reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionElementary_extract_intermediate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_intermediate</td><td></td><td>str | None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the name of the reaction intermediate species,
+        or None if there's no intermediate
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><br><br><hr><a name='ReactionUnimolecular'></a>
+<h1 class='class-name'>Class ReactionUnimolecular</h1>
+<pre>
+    Elementary reaction of type A <-> P, of first order in `A` and `P`
+    </pre>
+
+
+<a name='ReactionUnimolecular___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>reactant :str, product :str, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        :param reactant:    Label of the reaction's single reactant
+        :param product:     Label of the reaction's single product (cannot be the same as the reactant)
+        :param kwargs:      Other named arguments to pass thru to the parent class
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionUnimolecular_describe'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>describe</td><td>concise=False</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return as a string, a user-friendly plain-text form of the reaction
+
+        :param concise:     If True, less detail is shown
+        :return:            A string with a description of this reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionUnimolecular_extract_reactant_labels'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactant_labels</td><td></td><td>[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the list of ALL the reactant labels in this reaction
+
+        :return:    A list of unique chemical labels,
+                        in the order they appeared in when this reaction was first defined
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionUnimolecular_extract_reactants'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactants</td><td></td><td>[(int, str)]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of pairs with details of the reactants of the given reaction,
+        incl. their stoichiometry and chemical label
+
+        :return:    A list of pairs of the form (stoichiometry, chemical label)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionUnimolecular_extract_reactants_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactants_formula</td><td></td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with a user-friendly form of the left (reactants) side of the reaction formula
+
+        :return:    A string with one side of a chemical reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionUnimolecular_extract_product_labels'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_product_labels</td><td></td><td>[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the list of the labels of ALL the products of this reaction
+
+        :return:    A list of unique chemical labels,
+                        in the order they appeared in when this reaction was first defined
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionUnimolecular_extract_products'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_products</td><td></td><td>[(int, str)]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of pairs with details of the products of the given reaction,
+        incl. their stoichiometry and chemical label
+
+        :return:    A list of pairs of the form (stoichiometry, chemical label)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionUnimolecular_extract_products_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_products_formula</td><td></td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with a user-friendly form of the right (product) side of the reaction formula
+
+        :return:    A string with one side of a chemical reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionUnimolecular_extract_chemicals_in_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_chemicals_in_reaction</td><td></td><td>Set[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a SET of the labels of ALL the chemicals appearing in this reaction
+
+        :return:    A SET of the labels of the chemicals involved in this reaction
+                        Note: being a set, it's NOT in any particular order
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionUnimolecular_reaction_quotient'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>reaction_quotient</td><td>conc, explain=False</td><td>np.double | Tuple[np.double, str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute the "Reaction Quotient" (aka "Mass–action Ratio"),
+        given the concentrations of chemicals involved in this reaction
+
+        :param conc:        Dictionary with the concentrations of the species involved in the reaction.
+                            The keys are the chemical labels
+                                EXAMPLE: {'A': 23.9, 'B': 36.1}
+        :param explain:     If True, it also returns the math formula being used for the computation
+                                EXAMPLES:   "([C][D]) / ([A][B])"
+                                            "[B] / [A]^2"
+
+        :return:            If explain is False, return value for the "Reaction Quotient" (aka "Mass–action Ratio");
+                                if True, return a pair with that quotient and a string with the math formula that was used.
+                                Note that the reaction quotient is a Numpy scalar that might be np.inf or np.nan
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionUnimolecular_determine_reaction_rate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>determine_reaction_rate</td><td>conc_dict :dict</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        For the specified concentrations of the chemicals in the unimolecular reaction,
+        determine its current reaction's "rate" (aka "velocity"),
+        i.e. its "forward rate" minus its "reverse rate".
+
+        :param conc_dict:   A dict mapping chemical labels to their concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"B": 1.5, "F": 31.6, "D": 19.9}
+        :return:            The differences between the reaction's forward and reverse rates
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionUnimolecular_step_simulation'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>step_simulation</td><td>delta_time, conc_dict :dict, exact=False</td><td>(dict, float)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Simulate the unimolecular reaction of the type R <-> P, over the specified time interval,
+        using either the exact analytical solution, or the "Forward Euler" approximation method.
+
+        :param delta_time:  The time duration of this individual reaction step - assumed to be small enough that the
+                                concentrations won't vary significantly during this span
+        :param conc_dict:   A dict mapping chemical labels to their concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"R": 1.5, "P": 31.6}
+        :param exact:       [OPTIONAL] If True, use the exact analytical solution;
+                                if False (default), use the "Forward Euler" approximation method
+
+        :return:            The pair (increment_dict_single_rxn, rxn_rate)
+                                - increment_dict_single_rxn is the mapping of chemical label to their concentration CHANGES
+                                                            during this step
+                                                            EXAMPLE: {"R": -0.2, "P": 0.2}
+                                                                     (meaning [R] decreases by 0.2 and [P] increases by the same amount)
+
+                                - rxn_rate                  is the reaction rate ("velocity") for this reaction
+                                                            (rate of change of the product), at the START of the simulation step
+                                                            EXAMPLE: 3.5
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionUnimolecular_find_equilibrium_conc'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>find_equilibrium_conc</td><td>conc_dict :dict</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Determine the equilibrium concentrations that would be eventually reached
+        by the chemicals of this reaction,
+        given the specified concentrations,
+        IN THE ABSENCE of any other reaction.
+
+        :param conc_dict:   A dict mapping chemical labels to their initial concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"B": 1.5, "F": 31.6}
+
+        :return:            A dict mapping the above chemical labels to their equilibrium concentrations
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><br><br><hr><a name='ReactionSynthesis'></a>
+<h1 class='class-name'>Class ReactionSynthesis</h1>
+<pre>
+    Bimolecular reactions of type A + B <-> P,
+    of first order for each participating chemical.
+    </pre>
+
+
+<a name='ReactionSynthesis___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>reactants :(str, str), product :str, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        :param reactants:   Pair with the labels of the 2 reactants (possibly the same)
+        :param product:     Label of the reaction's single product (cannot be the same as any of the reactants)
+        :param kwargs:      Other named arguments to pass thru to the parent class
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionSynthesis_describe'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>describe</td><td>concise=False</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return as a string, a user-friendly plain-text form of the reaction
+
+        :param concise:     If True, less detail is shown
+        :return:            A string with a description of this reaction
+                            EXAMPLES of concise version:
+                                A + B <-> P
+                                2 C <-> P
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionSynthesis_extract_reactant_labels'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactant_labels</td><td></td><td>[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the list of ALL the reactant labels in this reaction
+
+        :return:    A list of unique chemical labels,
+                        in the order they appeared in when this reaction was first defined
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionSynthesis_extract_reactants'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactants</td><td></td><td>[(int, str)]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of pairs with details of the reactants of the given reaction,
+        incl. their stoichiometry and chemical label
+
+        :return:    A list of pairs of the form (stoichiometry, chemical label)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionSynthesis_extract_reactants_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactants_formula</td><td></td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with a user-friendly form of the left (reactants) side of the reaction formula
+
+        :return:    A string with one side of a chemical reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionSynthesis_extract_product_labels'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_product_labels</td><td></td><td>[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the list of the labels of ALL the products of this reaction
+
+        :return:    A list of unique chemical labels,
+                        in the order they appeared in when this reaction was first defined
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionSynthesis_extract_products'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_products</td><td></td><td>[(int, str)]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of pairs with details of the products of the given reaction,
+        incl. their stoichiometry and chemical label
+
+        :return:    A list of pairs of the form (stoichiometry, chemical label)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionSynthesis_extract_products_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_products_formula</td><td></td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with a user-friendly form of the right (product) side of the reaction formula
+
+        :return:    A string with one side of a chemical reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionSynthesis_extract_chemicals_in_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_chemicals_in_reaction</td><td></td><td>Set[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a SET of the labels of ALL the chemicals appearing in this reaction
+
+        :return:    A SET of the labels of the chemicals involved in this reaction
+                        Note: being a set, it's NOT in any particular order
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionSynthesis_reaction_quotient'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>reaction_quotient</td><td>conc, explain=False</td><td>np.double | Tuple[np.double, str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute the "Reaction Quotient" (aka "Mass–action Ratio"),
+        given the concentrations of chemicals involved in this reaction
+
+        :param conc:        Dictionary with the concentrations of the species involved in the reaction.
+                            The keys are the chemical labels
+                                EXAMPLE: {'A': 23.9, 'B': 36.1}
+        :param explain:     If True, it also returns the math formula being used for the computation
+                                EXAMPLES:   "([C][D]) / ([A][B])"
+                                            "[B] / [A]^2"
+
+        :return:            If explain is False, return value for the "Reaction Quotient" (aka "Mass–action Ratio");
+                                if True, return a pair with that quotient and a string with the math formula that was used.
+                                Note that the reaction quotient is a Numpy scalar that might be np.inf or np.nan
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionSynthesis_determine_reaction_rate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>determine_reaction_rate</td><td>conc_dict :dict</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        For the specified concentrations of the chemicals in the synthesis reaction,
+        determine its initial reaction's "rate" (aka "velocity"),
+        i.e. its "forward rate" minus its "reverse rate",
+        at the start of the time step.
+
+        :param conc_dict:   A dict mapping chemical labels to their concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"B": 1.5, "F": 31.6, "D": 19.9}
+        :return:            The differences between the reaction's forward and reverse rates
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionSynthesis_step_simulation'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>step_simulation</td><td>delta_time, conc_dict :dict, exact=False</td><td>(dict, float)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Simulate the synthesis reaction of the type A + B <-> P, over the specified time interval,
+        using either the exact analytical solution, or the "Forward Euler" approximation method.
+
+        :param delta_time:  The time duration of this individual reaction step - assumed to be small enough that the
+                                concentrations won't vary significantly during this span
+        :param conc_dict:   A dict mapping chemical labels to their concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"A": 1.5, "B": 31.6, "P": 19.9}
+        :param exact:       [OPTIONAL] If True, use the exact analytical solution;
+                                if False (default), use the "Forward Euler" approximation method
+
+        :return:            The pair (increment_dict_single_rxn, rxn_rate)
+                                - increment_dict_single_rxn is the mapping of chemical labels to their concentration CHANGES
+                                                            during this step
+                                                            EXAMPLE:  {"A": -1.3, "B": -1.3, "P": 1.3}
+                                                                      (meaning the reactants [A] and [B] decrease by 1.3,
+                                                                       while the product [P] increases by the same amount)
+                                - rxn_rate                  is the reaction rate ("velocity") for this reaction
+                                                            (rate of change of the product), at the START of the simulation step
+                                                            EXAMPLE: 3.5
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionSynthesis_find_equilibrium_conc'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>find_equilibrium_conc</td><td>conc_dict :dict</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Determine the equilibrium concentrations that would be eventually reached
+        by the chemicals of this reaction,
+        given the specified concentrations,
+        IN THE ABSENCE of any other reaction.
+
+        :param conc_dict:   A dict mapping chemical labels to their initial concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"B": 1.5, "F": 31.6}
+
+        :return:            A dict mapping the above chemical labels to their equilibrium concentrations
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><br><br><hr><a name='ReactionDecomposition'></a>
+<h1 class='class-name'>Class ReactionDecomposition</h1>
+<pre>
+    Bimolecular reactions of type A <-> B + C
+    of first order for each participating chemical.
+    </pre>
+
+
+<a name='ReactionDecomposition___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>reactant :str, products :(str, str), **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        :param reactant:    Label of the reaction's single reactant (cannot be the same as any of the products)
+        :param products:    Pair with the labels of the 2 reaction products (possibly the same)
+        :param kwargs:      Other named arguments to pass thru to the parent class
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionDecomposition_describe'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>describe</td><td>concise=False</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return as a string, a user-friendly plain-text form of the reaction
+
+        :param concise:     If True, less detail is shown
+        :return:            A string with a description of this reaction
+                            EXAMPLES of concise version:
+                                A <-> P + Q
+                                D <-> 2 P
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionDecomposition_extract_reactant_labels'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactant_labels</td><td></td><td>[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the list of ALL the reactant labels in this reaction
+
+        :return:    A list of unique chemical labels,
+                        in the order they appeared in when this reaction was first defined
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionDecomposition_extract_reactants'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactants</td><td></td><td>[(int, str)]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of pairs with details of the reactants of the given reaction,
+        incl. their stoichiometry and chemical label
+
+        :return:    A list of pairs of the form (stoichiometry, chemical label)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionDecomposition_extract_reactants_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactants_formula</td><td></td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with a user-friendly form of the left (reactants) side of the reaction formula
+
+        :return:    A string with one side of a chemical reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionDecomposition_extract_product_labels'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_product_labels</td><td></td><td>[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the list of the labels of ALL the products of this reaction
+
+        :return:    A list of unique chemical labels,
+                        in the order they appeared in when this reaction was first defined
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionDecomposition_extract_products'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_products</td><td></td><td>[(int, str)]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of pairs with details of the products of the given reaction,
+        incl. their stoichiometry and chemical label
+
+        :return:    A list of pairs of the form (stoichiometry, chemical label)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionDecomposition_extract_products_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_products_formula</td><td></td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with a user-friendly form of the right (product) side of the reaction formula
+
+        :return:    A string with one side of a chemical reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionDecomposition_extract_chemicals_in_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_chemicals_in_reaction</td><td></td><td>Set[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a SET of the labels of ALL the chemicals appearing in this reaction
+
+        :return:    A SET of the labels of the chemicals involved in this reaction
+                        Note: being a set, it's NOT in any particular order
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionDecomposition_reaction_quotient'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>reaction_quotient</td><td>conc, explain=False</td><td>np.double | Tuple[np.double, str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute the "Reaction Quotient" (aka "Mass–action Ratio"),
+        given the concentrations of chemicals involved in this reaction
+
+        :param conc:        Dictionary with the concentrations of the species involved in the reaction.
+                            The keys are the chemical labels
+                                EXAMPLE: {'A': 23.9, 'B': 36.1}
+        :param explain:     If True, it also returns the math formula being used for the computation
+                                EXAMPLES:   "([C][D]) / ([A][B])"
+                                            "[B] / [A]^2"
+
+        :return:            If explain is False, return value for the "Reaction Quotient" (aka "Mass–action Ratio");
+                                if True, return a pair with that quotient and a string with the math formula that was used.
+                                Note that the reaction quotient is a Numpy scalar that might be np.inf or np.nan
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionDecomposition_determine_reaction_rate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>determine_reaction_rate</td><td>conc_dict :dict</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        For the specified concentrations of the chemicals in the decomposition reaction,
+        determine its initial reaction's "rate" (aka "velocity"),
+        i.e. its "forward rate" minus its "reverse rate",
+        at the start of the time step.
+
+        :param conc_dict:   A dict mapping chemical labels to their concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"B": 1.5, "F": 31.6, "D": 19.9}
+        :return:            The differences between the reaction's forward and reverse rates
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionDecomposition_step_simulation'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>step_simulation</td><td>delta_time, conc_dict :dict, exact=False</td><td>(dict, float)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Simulate the decomposition reaction of the type R <-> P + Q, over the specified time interval,
+        using either the exact analytical solution, or the "Forward Euler" approximation method.
+
+        :param delta_time:  The time duration of this individual reaction step - assumed to be small enough that the
+                                concentrations won't vary significantly during this span
+        :param conc_dict:   A dict mapping chemical labels to their concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"R": 1.5, "P": 31.6, "Q": 19.9}
+        :param exact:       [OPTIONAL] If True, use the exact analytical solution;
+                                if False (default), use the "Forward Euler" approximation method
+
+        :return:            The pair (increment_dict_single_rxn, rxn_rate)
+                                - increment_dict_single_rxn is the mapping of chemical labels to their concentration CHANGES
+                                                            during this step
+                                                            EXAMPLE:  {"R": -1.3, "P": 1.3, "Q": 1.3}
+                                                                      (meaning the reactant [R] decreases by 1.3,
+                                                                       while the products [P] and [Q] increase by the same amount)
+                                - rxn_rate                  is the reaction rate ("velocity") for this reaction
+                                                            (rate of change of the product), at the START of the simulation step
+                                                            EXAMPLE: 3.5
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionDecomposition_find_equilibrium_conc'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>find_equilibrium_conc</td><td>conc_dict :dict</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Determine the equilibrium concentrations that would be eventually reached
+        by the chemicals of this reaction,
+        given the specified concentrations,
+        IN THE ABSENCE of any other reaction.
+
+        :param conc_dict:   A dict mapping chemical labels to their initial concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"B": 1.5, "F": 31.6}
+
+        :return:            A dict mapping the above chemical labels to their equilibrium concentrations
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><br><br><hr><a name='ReactionEnzyme'></a>
+<h1 class='class-name'>Class ReactionEnzyme</h1>
+<pre>
+    Data about a SINGLE enzyme-catalyzed reaction that can be modeled kinetically as:
+
+    E + S <-> ES -> E + P
+
+        E : Enzyme
+        S : Substrate
+        ES: Intermediate Enzyme-Substrate complex
+        P : Product
+    </pre>
+
+
+<a name='ReactionEnzyme___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>enzyme :str, substrate :str, product :str, intermediate=None,
+                 k1_F=None, k1_R=None, k2_F=None, k2_R=None,
+                 kM=None, kcat=None, **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        :param enzyme:      The label for the chemical acting as enzyme
+        :param substrate:   The reactant
+        :param product:     The final reaction product
+        :param intermediate:[OPTIONAL] The label for the reaction intermediate;
+                                if not specified, the labels of the enzyme and substrate get concatenated.
+                                EXAMPLE: "ES"
+        :param k1_F:        [OPTIONAL]The forward reaction rate of the 1st part of the reaction
+        :param k1_R:        [OPTIONAL]The reverse reaction rate of the 1st part of the reaction
+        :param k2_F:        [OPTIONAL]The forward reaction rate of the 2nd part of the reaction
+        :param k2_R:        [NOT IN USE]
+        :param kM:          [OPTIONAL]"Michaelis constant"
+        :param kcat:        [OPTIONAL]"Catalytic rate constant" aka "Turnover number" aka "Collective rate constant"
+                            (equal to k2_F)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_describe'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>describe</td><td>concise=False</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return as a string, a user-friendly plain-text form of the reaction
+
+        :param concise:     If True, less detail is shown
+        :return:            A string with a description of this reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_extract_reactant_labels'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactant_labels</td><td></td><td>[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the list of ALL the reactant labels in this reaction,
+        (including the enzyme)
+
+        :return:    A list of unique chemical labels,
+                        in the order they appeared in when this reaction was first defined
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_extract_reactants'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactants</td><td></td><td>[(int, str)]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of pairs with details of ALL the reactants of the given reaction
+        (including the enzyme)
+        Each pair contains stoichiometry and chemical label
+
+        :return:    A list of pairs of the form (stoichiometry, chemical label)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_extract_reactants_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactants_formula</td><td></td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with a user-friendly form of the left (reactants) side of the reaction formula
+
+        :return:    A string with one side of a chemical reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_extract_intermediate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_intermediate</td><td></td><td>str | None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the name of the reaction intermediate species,
+        or None if there's no intermediate
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_extract_product_labels'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_product_labels</td><td></td><td>[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the list of the labels of ALL the products of this reaction,
+        (including the enzyme)
+
+        :return:    A list of unique chemical labels,
+                        in the order they appeared in when this reaction was first defined
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_extract_products'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_products</td><td></td><td>[(int, str, int)]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of pairs with details of the products of the given reaction,
+        incl. their stoichiometry and chemical label
+
+        :return:    A list of pairs of the form (stoichiometry, chemical label)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_extract_products_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_products_formula</td><td></td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with a user-friendly form of the right (product) side of the reaction formula
+
+        :return:    A string with one side of a chemical reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_extract_chemicals_in_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_chemicals_in_reaction</td><td></td><td>Set[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a SET of the labels of ALL the chemicals appearing in this reaction,
+        including enzyme and intermediate
+
+        :return:    A SET of the labels of the chemicals involved in this reaction
+                        Note: being a set, it's NOT in any particular order
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_extract_rxn_properties'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_rxn_properties</td><td></td><td>{}</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Create a dictionary with the numerical properties of the given reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_compute_vmax'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>compute_vmax</td><td>E_tot :float</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :param E_tot:   Total Enzyme concentration (bound and unbound enzyme);
+                            at times referred to as E0
+        :return:        The maximal reaction rate
+                            (the asymptote of the rate, as the Substrate concentration grows large relative to Enzyme concentration)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_compute_rate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>compute_rate</td><td>S_conc :float</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Based on the traditional Michaelis-Menten model.
+        The argument may also be Numpy array.
+
+        :param S_conc:  The concentration [S] of the (free) Substrate,
+                            or a Numpy array of concentrations
+        :return:        The corresponding reaction rate, in terms of production of the product P
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_compute_rate_morrison'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>compute_rate_morrison</td><td>S_tot :float, E_tot :float</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Based on the Morrison model.
+        Especially useful in scenarios with high concentrations of enzyme.
+        The arguments may also be Numpy arrays.
+
+        Reference: eqn 7.32 on page 124 of "Analysis of Enzyme Reaction Kinetics, Vol. 1",
+                   by F. Xavier Malcata, Wiley, 2023
+
+        :param S_tot:   The total concentration of free Substrate and Substrate bound to Enzyme
+                            (i.e. [S] + [ES])
+        :param E_tot:   Total Enzyme concentration (bound and unbound enzyme);
+                            at times referred to as E0
+        :return:        The corresponding reaction rate, in terms of production of the product P
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_compute_k1_forward'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>compute_k1_forward</td><td>kM, kcat, k1_reverse, verbose=False</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute and return the value for k1_forward, given kM, kcat and k1_reverse.
+        Note that this is a linear affine transformation : k1_forward = k1_reverse * (1 / kM) + (kcat / kM)
+
+        :param kM:
+        :param kcat:
+        :param k1_reverse:
+        :param verbose:
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_compute_k1_reverse'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>compute_k1_reverse</td><td>kM, kcat, k1_forward: Union[float, np.ndarray], verbose=False</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute and return the value for k1_reverse, given kM, kcat and k1_forward
+        Note that this is a linear affine transformation : k1_reverse = k1_forward * kM  - kcat
+
+        :param kM:
+        :param kcat:
+        :param k1_forward:
+        :param verbose:
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_min_k1_forward'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>min_k1_forward</td><td>kM :float, kcat :float</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the minimum physically-possible value for k1_forward,
+        for the given kinetic parameters kM and kcat
+
+        :param kM:
+        :param kcat:
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_set_thermodynamic_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_thermodynamic_data</td><td>temp :float</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Set all the thermodynamic data derivable from the given temperature,
+        and all previously passed kinetic and thermodynamic data.
+        Raise an Exception if any inconsistency is detected.
+
+        :param temp:    System temperature in Kelvins.
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionEnzyme_step_simulation'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>step_simulation</td><td>delta_time, conc_dict :dict, exact=False</td><td>(dict, float)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Simulate the enzymatic reaction E + S <-> ES -> E + P, over the specified time interval,
+        using the "Forward Euler" method
+
+        :param delta_time:  The time duration of this individual reaction step - assumed to be small enough that the
+                                concentrations won't vary significantly during this span
+        :param conc_dict:   A dict mapping chemical labels to their concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"E": 1.5, "S": 31.6, "ES": 0.4, "P": 19.9}
+
+        :return:            The pair (increment_dict_single_rxn, rxn_rate)
+                                - increment_dict_single_rxn is the mapping of chemical labels to their concentration CHANGES
+                                                            during this step
+                                - rxn_rate pair             one value for each elementary reaction
+                                EXAMPLE of increment_dict_single_rxn: {"E": 0, "S": -2.9, "ES": 0.1, "P": 2.8}
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><br><br><hr><a name='ReactionGeneric'></a>
+<h1 class='class-name'>Class ReactionGeneric</h1>
+<pre>
+    Data about a generic SINGLE reaction of the most general type,
+    with arbitrary number of reactants and products,
+    arbitrary stoichiometry,
+    and arbitrary kinetic reaction orders for each participating chemical.
+
+    IMPORTANT:  Use only for reactions whose dynamics can be satisfactorily modeled with kinetics involving
+                the chemical concentrations raised to given powers.
+                Do *NOT* use ReactionGeneric to model typical biochemistry enzymatic reactions
+                of the type E + S -> E + P   (use the "ReactionEnzyme" class instead!)
+
+    NOTE:   Simpler, more specific classes are available for Unimolecular Reactions (A <-> B),
+            Synthesis Reactions (A + B <-> C), and Decomposition Reactions (A <-> B + C)
+
+    Included:
+        - stoichiometry
+        - kinetic data (reaction rates, reaction orders)
+        - thermodynamic data (temperature, changes in enthalpy/entropy/Gibbs Free Energy)
+        - list of involved catalysts
+
+    Each reaction contains:
+            "reactants"
+            "products"
+            "kF"    (forward reaction rate constant)
+            "kR"    (reverse reaction rate constant)
+            "enzyme" (the index of a chemical that catalyzes this reaction)
+            "macro_enzyme" (The pair (macromolecule name, binding site number))
+            plus thermodynamic data: delta_H, delta_S, delta_G, K (equilibrium constant) -
+                                     for details see class "ThermoDynamics"
+
+    Internally, each Reactant and each Product is a pair of the form: (stoichiometry coefficient, species label).
+    Note that any reactant and products might act as catalyst.
+    </pre>
+
+
+<a name='ReactionGeneric___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>reactants :str|list, products :str|list,
+                 reversible=True, kF=None, kR=None,
+                 delta_H=None, delta_S=None, delta_G=None,
+                 kinetic_rate_function=ReactionKinetics.compute_rate_mass_action_kinetics,
+                 **kwargs</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Create the structure for a new SINGLE chemical reaction,
+        optionally including its kinetic and/or thermodynamic data.
+        All the involved chemicals must be already registered - use add_chemical() if needed.
+
+        NOTE: in the reactants and products, if the stoichiometry coefficients aren't specified,
+              they're assumed to be 1.
+              The reaction orders, if not specified, are assumed to be equal to their corresponding
+              stoichiometry coefficients.
+
+              The full structure of each term in the list of reactants and of products
+              is the pair:  (stoichiometry coefficient, chemical label
+
+              EXAMPLES of formats to use for each term in the lists of the reactants and of the products:
+                "F"         is taken to mean (1, "F) - default stoichiometry coefficient of 1
+
+              It's equally acceptable to use LISTS in lieu of tuples for the pairs
+
+        :param reactants:   A list of terms that are either chemicals labels (with implied stoichiometry 1),
+                                or pairs (stoichiometry coefficient , chemical label).
+                                If not a list, it will first get turned into one
+        :param products:    A list of terms that are either chemicals labels (with implied stoichiometry 1),
+                                or pairs (stoichiometry coefficient , chemical label).
+                                If not a list, it will first get turned into one
+        :param kF:          [OPTIONAL] Forward reaction rate constant
+        :param kR:          [OPTIONAL] Reverse reaction rate constant
+        :param delta_H:     [OPTIONAL] Change in Enthalpy (from reactants to products), in kJ/mol
+        :param delta_S:     [OPTIONAL] Change in Entropy (from reactants to products), in Joules/(mol·K)
+        :param delta_G:     [OPTIONAL] Change in Free Energy (from reactants to products), in kJ/mol
+        :param kinetic_rate_function:  [OPTIONAL] Note - the current default will be removed in later versions
+                                        EXAMPLES:  ReactionKinetics.compute_rate_mass_action_kinetics  (the generalized "standard rate law")
+                                                   ReactionKinetics.compute_rate_first_order (reaction is first order in all reactants and products)
+
+        :param kwargs:      Other named arguments to pass thru to the parent class
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_extract_forward_rate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_forward_rate</td><td></td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :return:    The value of the forward rate constant for this reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_extract_reverse_rate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reverse_rate</td><td></td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :return:    The value of the reverse (back) rate constant for this reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_extract_rxn_properties'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_rxn_properties</td><td></td><td>{}</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Create a dictionary with the numerical properties of the given reaction
+        (skipping any lists or None values)
+        Possible values include:
+            forward and reverse reaction rates, ΔH, ΔS, ΔG, K (equilibrium constant)
+
+        :return:    EXAMPLE: {'kF': 3.0, 'kR': 2.0, 'delta_G': -1005.1305052750387, 'K': 1.5}
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_extract_intermediate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_intermediate</td><td></td><td>str | None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the name of the reaction intermediate species,
+        or None if there's no intermediate
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_set_macro_enzyme'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_macro_enzyme</td><td>macromolecule: str, site_number: int</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Register that the given macromolecule, at the given site on it,
+        catalyzes this reaction
+
+        :param macromolecule:   Name of macromolecule acting as a catalyst
+        :param site_number:     Integer to identify a binding site on the above macromolecule
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>READ RXN DATA</h2>
+
+<a name='ReactionGeneric_extract_reactants'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactants</td><td></td><td>[(int, str)]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of pairs with details of the reactants of the given reaction,
+        incl. their stoichiometry and chemical label
+
+        :return:    A list of pairs of the form (stoichiometry, chemical label)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_extract_reactants_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactants_formula</td><td></td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with a user-friendly form of the left (reactants) side of the reaction formula
+        EXAMPLE: "CH4 + 2 O2"
+
+        :return:    A string with one side of a chemical reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_extract_products'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_products</td><td></td><td>[(int, str)]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of pairs with details of the products of the given reaction,
+        incl. their stoichiometry and chemical label
+
+        :return:    A list of pairs of the form (stoichiometry, chemical label)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_extract_products_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_products_formula</td><td></td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with a user-friendly form of the right (products) side of the reaction formula
+
+        :return:    A string with one side of a chemical reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_unpack_for_dynamics'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>unpack_for_dynamics</td><td></td><td>tuple</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        A convenient unpacking meant for dynamics simulations
+        that need the reactants, the products, and the forward and reverse rate constants
+
+        :return:    A 4-element tuple, containing:
+                        (reactants , products , forward rate constant , reverse rate constant)
+                        Note: both reactants products are lists of pairs
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_extract_chemicals_in_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_chemicals_in_reaction</td><td></td><td>Set[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a SET of the labels of ALL the chemicals appearing in this reaction
+
+        :return:    A SET of the labels of ALL the chemicals involved in this reaction
+                    Note: being a set, it's NOT in any particular order
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_extract_reactant_labels'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_reactant_labels</td><td></td><td>[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the list of the labels of ALL the reactant in this reaction,
+        (including any catalysts, if applicable).
+
+        :return:    A list of unique chemical labels,
+                        in the order they appeared in when this reaction was first defined
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_extract_product_labels'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_product_labels</td><td></td><td>[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the list of the labels of ALL the reaction products,
+        (including any catalysts, if applicable)
+
+        :return:    A list of unique chemical labels,
+                        in the order they appeared in when this reaction was first defined
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>DESCRIBE DATA</h2>
+
+<a name='ReactionGeneric_describe'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>describe</td><td>concise=False</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return as a string, a user-friendly plain-text form of the reaction
+        EXAMPLE (concise):      "CH4 + 2 O2 <-> CO2 + 2 H2O"
+        EXAMPLE (not concise):  "CH4 + 2 O2 <-> CO2 + 2 H2O  (kF = 3.0 / kR = 2.0 / Delta_G = -1,005.13 / K = 1.5) | 1st order in all reactants & products"
+
+        :param concise:     If True, less detail is shown
+        :return:            A string with a description of this reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>ANALYSIS</h2>
+
+<a name='ReactionGeneric_reaction_quotient'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>reaction_quotient</td><td>conc, explain=False</td><td>np.double | Tuple[np.double, str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute the "Reaction Quotient" (aka "Mass–action Ratio"),
+        given the concentrations of chemicals involved in this reaction
+
+        :param conc:        Dictionary with the concentrations of the species involved in the reaction.
+                            The keys are the chemical labels
+                                EXAMPLE: {'A': 23.9, 'B': 36.1}
+        :param explain:     If True, it also returns the math formula being used for the computation
+                                EXAMPLES:   "([C][D]) / ([A][B])"
+                                            "[B] / [A]^2"
+
+        :return:            If explain is False, return value for the "Reaction Quotient" (aka "Mass–action Ratio");
+                                if True, return a pair with that quotient and a string with the math formula that was used.
+                                Note that the reaction quotient is a Numpy scalar that might be np.inf or np.nan
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_set_rate_function'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_rate_function</td><td>f</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Set the function used to estimate the reaction rate (aka "velocity"),
+        at the start of the time step.
+
+        :param f:   A function that takes the following args:
+                        reactant_terms :[(int, str)]
+                        product_terms :[(int, str)],
+                        kF :float, kR :float,
+                        conc_dict :dict
+                    and return a float
+                    EXAMPLE:  ReactionKinetics.compute_rate_mass_action_kinetics
+                              # Generalized "standard rate law"
+
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_set_thermodynamic_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_thermodynamic_data</td><td>temp :float</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Set all the thermodynamic data derivable from the given temperature,
+        and all previously passed kinetic and thermodynamic data.
+        Raise an Exception if any inconsistency is detected.
+
+        :param temp:    System temperature in Kelvins.  For now, assumed constant everywhere,
+                            and unvarying (or very slowly varying).
+                            If the temp gradually changes, periodically call this method.
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_determine_reaction_rate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>determine_reaction_rate</td><td>conc_dict :dict</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        For the specified concentrations of the chemicals in the generic reaction,
+        determine its initial reaction's "rate" (aka "velocity"),
+        i.e. its "forward rate" minus its "reverse rate",
+        at the start of the time step.
+
+        :param conc_dict:   A dict mapping chemical labels to their concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"B": 1.5, "F": 31.6, "D": 19.9}
+        :return:            The differences between the reaction's forward and reverse rates
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_set_rate_constants_from_equilibrium_constant'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_rate_constants_from_equilibrium_constant</td><td>K</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Set, as needed, a missing reaction rate constant (kF or kR)
+        from the other one and the given equilibrium constant K.
+        If all values already exist, and an inconsistency is detected, an Exception will be raised.
+
+        Note: the reaction's equilibrium constant and its kinetic rate constants are
+              in the relationship K = kF / kR for any reaction that follows "mass-action kinetics",
+              i.e. whose reaction rates are proportional to the product of the reactants’ concentrations 
+              raised to their stoichiometric coefficients
+
+        :param K:   The reaction's equilibrium constant
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_step_simulation'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>step_simulation</td><td>delta_time, conc_dict :dict, exact=False</td><td>(dict, float)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Simulate the generic reaction, over the specified time interval.
+        The forward Euler method is used
+
+        :param delta_time:  The time duration of this individual reaction step - assumed to be small enough that the
+                                concentrations won't vary significantly during this span
+        :param conc_dict:   A dict mapping chemical labels to their concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"B": 1.5, "F": 31.6, "D": 19.9}
+        :param exact:       UNUSED - this option is unavailable
+        :return:            The pair (increment_dict_single_rxn, rxn_rate)
+                                - increment_dict_single_rxn     The mapping of chemical labels
+                                                                    to their concentration CHANGES
+                                                                    during this step
+                                - rxn_rate                      The reaction rate ("velocity") for this reaction
+                                EXAMPLE of increment_dict_single_rxn: {"B": -1.3, "F": 2.9, "D": -1.6}
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionGeneric_find_equilibrium_conc'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>find_equilibrium_conc</td><td>conc_dict :dict</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Determine the equilibrium concentrations that would be eventually reached
+        by the chemicals of this reaction,
+        given the specified concentrations,
+        IN THE ABSENCE of any other reaction.
+
+        :param conc_dict:   A dict mapping chemical labels to their initial concentrations,
+                                for all the chemicals involved in this reaction
+                                EXAMPLE:  {"X": 4.3, "Y": 1.5, "F": 31.6, "G": 3.6}
+
+        :return:            A dict mapping the above chemical labels to their equilibrium concentrations
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+
+
+</div>  <!-- scroll-canvas -->
+
+</body>
+</html>

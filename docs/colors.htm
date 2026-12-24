@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life123 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../common.css">
+    <link rel="stylesheet" type="text/css" href="docs.css">
+</head>
+
+<body>
+
+<div class='navmenu-header'>
+    <span style='font-weight:bold'><a href='/guide' title='Life123 Guide'>Life123 Guide</a></span>
+    <a style='margin-left:100px' href='#'>^TOP</a> 
+</div>
+
+
+<div class="scroll-canvas">
+
+
+
+<h1>Colors &ndash; Reference Guide</h1>
+
+
+<p>
+<i>This guide is for versions 1.0.0<b>rc.2<sup>+</sup></b> (Release Candidate)</i>
+</p>
+
+
+<p style="margin-top:30px; font-size:24px">
+<a href="https://github.com/BrainAnnex/life123/blob/main/life123/visualization/colors.py" target="_blank">Source code</a>
+</p>
+
+
+
+
+
+<div class='sidebar-left'>
+
+    <br><a href='#Colors' style='font-weight:bold; font-size:18px'>Class Colors</a><br>
+    <a href='#Colors_get_named_colors_mapping' style='margin-left:40px'>get_named_colors_mapping</a><br>
+    <a href='#Colors_to_rgb' style='margin-left:40px'>to_rgb</a><br>
+    <a href='#Colors_lighten_color' style='margin-left:40px'>lighten_color</a><br>
+    <a href='#Colors_assign_default_colors' style='margin-left:40px'>assign_default_colors</a><br>
+    <a href='#Colors_assign_default_heatmap_colors' style='margin-left:40px'>assign_default_heatmap_colors</a><br>
+
+<br>
+</div>    <!-- sidebar-left -->
+
+
+
+
+<a name='Colors'></a>
+<h1 class='class-name'>Class Colors</h1>
+<pre>
+    For color-related matters.
+
+    The name-to-rgb mapping was adapted from matplotlib.colors (version 3.6.3)
+    </pre>
+
+
+<a name='Colors_get_named_colors_mapping'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_named_colors_mapping</td><td></td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the global mapping of color names
+        to strings with their RGB coordinates as hex values
+
+        :return:    A dict containing entries such as {'turquoise': '#40E0D0'}
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Colors_to_rgb'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>to_rgb</td><td>color_name :str</td><td>(float, float, float)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Convert a color, specified by a standard name,
+        into RGB coordinates expressed as a triplet of numbers in the (0-1 range)
+
+        :param color_name:
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Colors_lighten_color'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>lighten_color</td><td>color_name :str, factor=0.85</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Lightens a CSS color by blending it with white; i.e., generate a return a lighter, paler tint
+        of the given color
+
+        :param color_name:  The CSS color name (e.g., "yellow")
+        :param factor:      How much to lighten the color
+                                (0.0 = no change,  1.0 = turn all to the way to white)
+        :return:            The resulting color in RGB format, as a string.  EXAMPLE:  "rgb(255,255,200)"
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Colors_assign_default_colors'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>assign_default_colors</td><td>n :int</td><td>[int]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of n colors, specified by their standard plotly names;
+        meant for situations when 1 or more default colors are needed for line plots.
+
+        The choice of default colors is hardwired in this function.
+
+        :param n:   Desired number of default colors
+        :return:    A list of n standard (CSS) color names
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='Colors_assign_default_heatmap_colors'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>assign_default_heatmap_colors</td><td>n :int</td><td>[int]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of n colors, specified by their standard plotly names;
+        meant for situations when 1 or more default colors are needed for a heatmap.
+
+        The choice of default colors is hardwired in this function.
+
+        :param n:   Desired number of default colors
+        :return:    A list of n standard (CSS) color names
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+</div>  <!-- scroll-canvas -->
+
+</body>
+</html>

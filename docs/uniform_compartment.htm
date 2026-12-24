@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life123 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../common.css">
+    <link rel="stylesheet" type="text/css" href="docs.css">
+</head>
+
+<body>
+
+<div class='navmenu-header'>
+    <span style='font-weight:bold'><a href='/guide' title='Life123 Guide'>Life123 Guide</a></span>
+    <a style='margin-left:100px' href='#'>^TOP</a> 
+</div>
+
+<div class="scroll-canvas">
+
+
+
+<h1>Uniform Compartment &ndash; Reference Guide</h1>
+
+<p>
+<i>This guide is for versions 1.0.0<b>rc.8+</b> (Release Candidate)</i>
+</p>
+
+
+<p style="margin-top:30px; font-size:22px">
+<a href="https://github.com/BrainAnnex/life123/blob/main/life123/uniform_compartment.py" target="_blank">Source code</a>
+</p>
+
+
+
+
+
+
+<div class='sidebar-left'>
+
+    <br><a href='#UniformCompartment' style='font-weight:bold; font-size:18px'>Class UniformCompartment</a><br>
+    <a href='#UniformCompartment___init__' style='margin-left:40px'>__init__</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>TO SET AND READ DATA:</span><br>
+    <a href='#UniformCompartment_get_species_data' style='margin-left:40px'>get_species_data</a><br>
+    <a href='#UniformCompartment_set_conc' style='margin-left:40px'>set_conc</a><br>
+    <a href='#UniformCompartment_set_single_conc' style='margin-left:40px'>set_single_conc</a><br>
+    <a href='#UniformCompartment_get_system_conc' style='margin-left:40px'>get_system_conc</a><br>
+    <a href='#UniformCompartment_get_chem_conc' style='margin-left:40px'>get_chem_conc</a><br>
+    <a href='#UniformCompartment_get_conc_dict' style='margin-left:40px'>get_conc_dict</a><br>
+    <a href='#UniformCompartment_set_temp' style='margin-left:40px'>set_temp</a><br>
+    <a href='#UniformCompartment_set_preset' style='margin-left:40px'>set_preset</a><br>
+    <a href='#UniformCompartment_set_exact_mode' style='margin-left:40px'>set_exact_mode</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>MANAGE REACTIONS:</span><br>
+    <a href='#UniformCompartment_get_reactions' style='margin-left:40px'>get_reactions</a><br>
+    <a href='#UniformCompartment_get_single_reaction' style='margin-left:40px'>get_single_reaction</a><br>
+    <a href='#UniformCompartment_clear_reactions' style='margin-left:40px'>clear_reactions</a><br>
+    <a href='#UniformCompartment_add_reaction' style='margin-left:40px'>add_reaction</a><br>
+    <a href='#UniformCompartment_describe_reactions' style='margin-left:40px'>describe_reactions</a><br>
+    <a href='#UniformCompartment_number_of_reactions' style='margin-left:40px'>number_of_reactions</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>TO PERFORM THE REACTIONS:</span><br>
+    <a href='#UniformCompartment_specify_steps' style='margin-left:40px'>specify_steps</a><br>
+    <a href='#UniformCompartment_react_to_equilibrium' style='margin-left:40px'>react_to_equilibrium</a><br>
+    <a href='#UniformCompartment_single_compartment_react' style='margin-left:40px'>single_compartment_react</a><br>
+    <a href='#UniformCompartment_reaction_step_common_fixed_step' style='margin-left:40px'>reaction_step_common_fixed_step</a><br>
+    <a href='#UniformCompartment_reaction_step_common' style='margin-left:40px'>reaction_step_common</a><br>
+    <a href='#UniformCompartment_validate_increment' style='margin-left:40px'>validate_increment</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>MACROMOLECULE DYNAMICS:</span><br>
+    <a href='#UniformCompartment_set_macromolecules' style='margin-left:40px'>set_macromolecules</a><br>
+    <a href='#UniformCompartment_get_occupancy' style='margin-left:40px'>get_occupancy</a><br>
+    <a href='#UniformCompartment_set_occupancy' style='margin-left:40px'>set_occupancy</a><br>
+    <a href='#UniformCompartment_update_occupancy' style='margin-left:40px'>update_occupancy</a><br>
+    <a href='#UniformCompartment_sigmoid' style='margin-left:40px'>sigmoid</a><br>
+    <a href='#UniformCompartment_logistic' style='margin-left:40px'>logistic</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>FOR DIAGNOSTICS:</span><br>
+    <a href='#UniformCompartment_enable_diagnostics' style='margin-left:40px'>enable_diagnostics</a><br>
+    <a href='#UniformCompartment_pause_diagnostics' style='margin-left:40px'>pause_diagnostics</a><br>
+    <a href='#UniformCompartment_get_diagnostics' style='margin-left:40px'>get_diagnostics</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>VISUALIZATION:</span><br>
+    <a href='#UniformCompartment_describe_state' style='margin-left:40px'>describe_state</a><br>
+    <a href='#UniformCompartment_plot_history' style='margin-left:40px'>plot_history</a><br>
+    <a href='#UniformCompartment_plot_step_sizes' style='margin-left:40px'>plot_step_sizes</a><br>
+    <a href='#UniformCompartment_plot_reaction_network' style='margin-left:40px'>plot_reaction_network</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>HISTORY:</span><br>
+    <a href='#UniformCompartment_enable_history' style='margin-left:40px'>enable_history</a><br>
+    <a href='#UniformCompartment_capture_rate_snapshot' style='margin-left:40px'>capture_rate_snapshot</a><br>
+    <a href='#UniformCompartment_capture_conc_snapshot' style='margin-left:40px'>capture_conc_snapshot</a><br>
+    <a href='#UniformCompartment_start_csv_log' style='margin-left:40px'>start_csv_log</a><br>
+    <a href='#UniformCompartment_get_history' style='margin-left:40px'>get_history</a><br>
+    <a href='#UniformCompartment_get_historical_concentrations' style='margin-left:40px'>get_historical_concentrations</a><br>
+    <a href='#UniformCompartment_get_rate_history' style='margin-left:40px'>get_rate_history</a><br>
+    <a href='#UniformCompartment_add_rate_to_conc_history' style='margin-left:40px'>add_rate_to_conc_history</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>RESULT ANALYSIS:</span><br>
+    <a href='#UniformCompartment_is_in_equilibrium' style='margin-left:40px'>is_in_equilibrium</a><br>
+    <a href='#UniformCompartment_reaction_in_equilibrium' style='margin-left:40px'>reaction_in_equilibrium</a><br>
+    <a href='#UniformCompartment_find_equilibrium_conc' style='margin-left:40px'>find_equilibrium_conc</a><br>
+    <a href='#UniformCompartment_reach_threshold' style='margin-left:40px'>reach_threshold</a><br>
+    <a href='#UniformCompartment_curve_intersect' style='margin-left:40px'>curve_intersect</a><br>
+    <a href='#UniformCompartment_extract_delta_concentrations' style='margin-left:40px'>extract_delta_concentrations</a><br>
+
+<br>
+</div>    <!-- sidebar-left -->
+
+
+
+
+<br><br><br><hr><a name='UniformCompartment'></a>
+<h1 class='class-name'>Class UniformCompartment</h1>
+<pre>
+    Used to simulate the dynamics of reactions (in a single compartment.)
+    This might be thought of as a "zero-dimensional system"
+    </pre>
+
+
+<a name='UniformCompartment___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>reactions=None, species_data=None, names=None,
+                 preset="mid", exact=False, enable_diagnostics=False, temp=298.15, macromolecules=None</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Note: AT MOST 1 of the following 3 arguments can be passed
+
+        :param reactions:   [OPTIONAL 1] Object of type "ReactionRegistry", with data about the reactions and the chemical species.
+                                If passed, cannot pass either of the args `species_data` nor `names` (those are both part of the "ReactionRegistry" object);
+                                if not passed, the reactions can be added later, with calls to add_reaction()
+
+        :param species_data:[OPTIONAL 2] Object of type "SpeciesRegistry" (with data about the species).
+                                If passed, cannot pass either of the args `reactions` (an object that contains `chem_data`) nor `names`
+                                (names are contained in the `chem_data` object)
+
+        :param names:       [OPTIONAL 3] A single name, or list or tuple of names, of the species;
+                                providing a list can be used to make the species appear in a particular desired order.
+                                If passed, cannot pass either of the args `reactions` nor `species_data` (both those object contain the chemical names)
+
+
+        :param preset:      [OPTIONAL] String with name of a standard preset
+                                that can be specified to make the time resolution finer or coarser;
+                                it will stay in effect from now on, unless explicitly changed later.
+                                Available values (in generally-increasing speed):
+                                    'heavy_brakes', 'slower', 'slow', 'mid' (default), 'fast'
+
+        :param exact:       [OPTIONAL] If True, use exact analytical solutions whenever possible;
+                                if False (default), always use the "Forward Euler" approximation method
+
+        :param enable_diagnostics:  [OPTIONAL] If True, the diagnostics mode is turned on - and will remain on unless explicitly
+                                        disabled by a call to pause_diagnostics();
+                                        if False (default), no action taken
+        :param temp:            [OPTIONAL] Temperature in Kelvins.  Default is 298.15 K (25 C)
+        :param macromolecules:  [OPTIONAL] Object of class Macromol
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>TO SET AND READ DATA</h2>
+
+<a name='UniformCompartment_get_species_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_species_data</td><td></td><td>SpeciesRegistry</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the "SpeciesRegistry" object being used
+        
+        :return:    Object of type "SpeciesRegistry"
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_set_conc'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_conc</td><td>conc :list|tuple|dict, snapshot=True</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Set the concentrations of some or all the chemicals
+
+        :param conc:    EITHER
+                            (1) a list or tuple of concentration values for ALL the registered chemicals,
+                                in their index order
+                            OR
+                            (2) a dict indexed by the chemical labels, for some or all of the chemicals
+                                Anything not specified will be set to zero.
+                                EXAMPLE:  {"A": 12.4, "B": 0.23, "E": 2.6}
+
+                        Note: any previous values will get over-written
+
+        :param snapshot:[OPTIONAL] If True (default), add to the history
+                            a snapshot of this state being set
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_set_single_conc'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_single_conc</td><td>conc, species_index=None, species_name=None, snapshot=True</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Set the concentrations of 1 chemical
+        Note: if both species_index and species_name are provided, species_name is used
+
+        :param conc:            A non-negative number with the desired concentration value
+                                    of the chemical specified below.  (Any previous value will get over-written)
+        :param species_index:   [OPTIONAL] An integer that indexes the chemical of interest (numbering starts at 0)
+        :param species_name:    [OPTIONAL] A name for the chemical of interest.
+                                    If both species_index and species_name are provided, species_name is used
+                                    At least one of "species_index" and "species_name" must be specified
+        :param snapshot:        [OPTIONAL] boolean: if True, add to the history
+                                    a snapshot of this state being set.  Default: True
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_get_system_conc'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_system_conc</td><td></td><td>np.array</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Retrieve the concentrations of ALL the chemicals as a Numpy array
+
+        :return:        A Numpy array with the concentrations of ALL the chemicals,
+                        in their index order
+                            EXAMPLE:  array([12.3, 4.56, 0.12])
+                                      The 0-th chemical has concentration 12.3, and so on...
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_get_chem_conc'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_chem_conc</td><td>label :str</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the current system concentration of the given chemical, specified by its label.
+        If no chemical by that name exists, an Exception is raised
+
+        :param label:   The label of a chemical species
+        :return:        The current system concentration of the above chemical
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_get_conc_dict'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_conc_dict</td><td>chem_labels=None, system_data=None</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Retrieve the concentrations of the requested chemicals (by default all),
+        as a dictionary indexed by the chemicals' labels
+
+        :param chem_labels: [OPTIONAL] List or tuple of the labels of the chemical species;
+                                by default, return all
+        :param system_data: [OPTIONAL] A Numpy array of concentration values, in the same order as the
+                                index of the chemical species; by default, use the SYSTEM DATA
+
+        :return:            A dictionary, indexed by the chemical labels, of the concentration values;
+                                EXAMPLE: {"A": 1.2, "D": 4.67}
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_set_temp'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_temp</td><td>temp :float, units="K"</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Specify the temperature of the environment
+
+        :param temp:    Temperature value (or use None to unset)
+        :param units:   Either "K" for Kelvins (default) or "C" for Celsius;
+                            case-insensitive
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_set_preset'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_preset</td><td>preset :str</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :param preset:  String with name of a standard preset
+                            that can be specified to make the time resolution finer or coarser;
+                            it will stay in effect unless explicitly changed later.
+                            Available values (in generally-increasing speed):
+                                'heavy_brakes', 'slower', 'slow', 'mid' (default), 'fast'
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_set_exact_mode'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_exact_mode</td><td>exact :bool</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :param exact:   If True, use exact analytical solutions whenever possible;
+                                if False (default), always use the "Forward Euler" approximation method
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>MANAGE REACTIONS</h2>
+
+<a name='UniformCompartment_get_reactions'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_reactions</td><td></td><td>ReactionRegistry</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return all the reactions associated to this Uniform Compartment
+
+        :return:    Object ot type "ReactionRegistry" (with data about all the reactions)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_get_single_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_single_reaction</td><td>i :int</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a single reaction, specified by its index, associated to this Uniform Compartment
+
+        :param i:   Integer index of the desired reaction
+        :return:    Object of type "ReactionGeneric"
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_clear_reactions'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>clear_reactions</td><td></td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Get rid of all reactions; start again with "an empty slate" (but still with reference
+        to the same data object about the chemicals)
+
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_add_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>add_reaction</td><td>**kwargs</td><td>int</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Register a new SINGLE chemical reaction,
+        optionally including its kinetic and/or thermodynamic data.
+
+        For details, see ReactionRegistry.add_reaction()
+
+        :param kwargs:  Any arbitrary named arguments
+        :return:        Integer index of the newly-added reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_describe_reactions'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>describe_reactions</td><td>**kwargs</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Print out a user-friendly plain-text form of ALL the reactions.
+
+        For details, see ReactionRegistry.describe_reactions()
+
+        :param kwargs:  Any arbitrary named arguments
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_number_of_reactions'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>number_of_reactions</td><td></td><td>int</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the number of registered chemical reactions
+
+        :return:    The number of registered chemical reactions
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>TO PERFORM THE REACTIONS</h2>
+
+<a name='UniformCompartment_specify_steps'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>specify_steps</td><td>duration=None, initial_step=None, n_steps=None</td><td>(float, int)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        If either the `initial_step` or `n_steps` is not provided (but at least 1 of them must be present),
+        determine the other one from `duration`
+
+        Their desired relationship is: total_duration = time_step * n_steps
+
+        :param duration:    Float with the overall time advance (i.e. time_step * n_steps)
+        :param initial_step:Float with the size of each time step
+        :param n_steps:     Integer with the desired number of steps
+        :return:            The pair (time_step, n_steps)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_react_to_equilibrium'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>react_to_equilibrium</td><td>initial_step, silent=True, max_cycles=1000</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Simulate ALL the (previously-registered) reactions in the single uniform ("well-stirred") compartment -
+        based on the INITIAL concentrations stored in self.system , until equilibrium is reached,
+        or the specified max number of rounds of simulations is reached (in the latter case, an Exception is raised).
+
+        Adaptive variable time steps are automatically picked.
+
+        Update the system state and the system time accordingly
+        (object attributes self.system and self.system_time)
+
+        :param initial_step:The suggested size of the first step (it might be reduced automatically,
+                                in case of "hard" errors resulting from overly-large steps)
+        :param silent:      [OPTIONAL] If True, less output is generated
+        :param max_cycles:  [OPTIONAL] Note that simulation cycles aren't the same as the computation time steps
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_single_compartment_react'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>single_compartment_react</td><td>duration=None, target_end_time=None, stop=None,
+                                 initial_step=None, n_steps=None, max_steps=None,
+                                 variable_steps=True, explain_variable_steps=None,
+                                 silent=False, report_interval=0.5</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Simulate ALL the (previously-registered) reactions in the single uniform ("well-stirred") compartment -
+        based on the INITIAL concentrations stored in self.system
+
+        Update the system state and the system time accordingly
+        (object attributes self.system and self.system_time)
+
+        :param duration:        [OPTIONAL] The overall time advance for the reactions (it may be exceeded in case of variable steps)
+        :param target_end_time: [OPTIONAL] The final time at which to stop the reaction; it may be exceeded in case of variable steps
+                                    If both `target_end_time` and `duration` are specified, an error will result
+
+        :param initial_step:    [OPTIONAL] The suggested size of the first step (it might be reduced automatically,
+                                    in case of "hard" errors resulting from overly-large steps)
+
+        :param stop:            [OPTIONAL] Pair of the form (termination_keyword, termination_parameter), to indicate
+                                    the criterion to use to stop the reaction
+                                    EXAMPLES:
+                                        ("conc_below", (chem_name, conc))  Stop when conc first dips below
+                                        ("conc_above", (chem_name, conc))  Stop when conc first rises above
+
+        :param n_steps:         [OPTIONAL] The desired number of steps
+
+        :param max_steps:       [OPTIONAL] Max numbers of steps; if reached, it'll terminate regardless of any other criteria
+
+        :param variable_steps:          [OPTIONAL] If True (default), the steps sizes will get automatically adjusted, based on thresholds
+        :param explain_variable_steps:  [OPTIONAL] If not None, a brief explanation is printed about how the variable step sizes were chosen,
+                                            when the System time inside that range;
+                                            only applicable if variable_steps is True
+
+        :param silent:                  [OPTIONAL] If True, less output is generated
+        :param report_interval:         [OPTIONAL] How frequently, in terms of elapsed running time, in minutes,
+                                            to inform the user of the current status
+
+        :return:                        A dictionary containing the key "recommended_next_step"
+                                        Note: the object attributes self.system and self.system_time get updated
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_reaction_step_common_fixed_step'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>reaction_step_common_fixed_step</td><td>delta_time: float, conc_array=None,
+                                        step_counter=1</td><td>np.array</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        This is the common entry point for both fixed-step single-compartment reactions,
+        and the reaction component of fixed-step reaction-diffusions in 1D, 2D and 3D.
+
+        "Compartments" may or may not correspond to the "bins" of the higher layers;
+        the calling code might have opted to merge some bins into a single "compartment".
+
+        Using the given concentration data for all the applicable species in a single compartment,
+        do a single reaction time step for ALL the reactions -
+        based on the INITIAL concentrations (prior to this reaction step),
+        which are used as the basis for all the reactions.
+
+        Return the increment vector for all the chemical species concentrations in the compartment
+
+        NOTES:  * the actual system concentrations are NOT changed
+                * this method doesn't modify the step sizes: in case of any error caused by an excessively-large
+                  step size, an Exception is raised.
+
+        :param delta_time:      The requested time duration of the reaction step
+        :param conc_array:      [OPTIONAL]All initial concentrations at the start of the reaction step,
+                                    as a Numpy array for ALL the chemical species, in their index order.
+                                    If not provided, self.system is used instead
+        :param step_counter:    [OPTIONAL] Integer currently only used for diagnostics
+
+        :return:                The increment vector for the concentrations of ALL the chemical species,
+                                    in their index order, as a Numpy array
+                                    EXAMPLE (for a single-reaction reactant and product with a 1:3 stoichiometry):
+                                        array([7. , -21.])
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_reaction_step_common'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>reaction_step_common</td><td>delta_time: float, conc_array=None,
+                             variable_steps=False, explain_variable_steps=None, step_counter=1</td><td>(np.array, float, float)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        This is the common entry point for both variable-step single-compartment reactions,
+        and the reaction component of variable-step reaction-diffusions in 1D, 2D and 3D.
+
+        "Compartments" may or may not correspond to the "bins" of the higher layers;
+        the calling code might have opted to merge some bins into a single "compartment".
+
+        Using the given concentration data for all the applicable species in a single compartment,
+        do a single reaction time step for ALL the reactions -
+        based on the INITIAL concentrations (prior to this reaction step),
+        which are used as the basis for all the reactions.
+
+        Return the increment vector for all the chemical species concentrations in the compartment
+
+        NOTES:  * the actual system concentrations are NOT changed
+                * this method doesn't decide on step sizes - except in case of ("hard" or "soft") aborts, which are
+                    followed by repeats with a smaller step.  Also, it makes suggestions
+                    to the calling module about the next step to best take (whether as a result of an abort,
+                    or for other considerations)
+
+        :param delta_time:      The requested time duration of the reaction step
+        :param conc_array:      [OPTIONAL]All initial concentrations at the start of the reaction step,
+                                    as a Numpy array for ALL the chemical species, in their index order.
+                                    If not provided, self.system is used instead
+        :param variable_steps:  If True, the step sizes will get automatically adjusted with an adaptive algorithm
+        :param explain_variable_steps:  If not None, a brief explanation is printed about how the variable step sizes were chosen,
+                                            when the System time inside that range;
+                                            only applicable if variable_steps is True
+        :param step_counter:    [OPTIONAL] Integer currently only used for diagnostics
+
+        :return:                The triplet:
+                                    1) increment vector for the concentrations of ALL the chemical species,
+                                        in their index order, as a Numpy array
+                                        EXAMPLE (for a single-reaction reactant and product with a 1:3 stoichiometry):
+                                            array([7. , -21.])
+                                    2) time step size actually taken - which might be smaller than the requested one
+                                        because of reducing the step to avoid negative-concentration errors
+                                    3) recommended_next_step : a suggestions to the calling module
+                                       about the next step to best take
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_validate_increment'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>validate_increment</td><td>delta_conc :float, baseline_conc :float,
+                           rxn_index :int, species_index: int, delta_time</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Examine the single requested concentration change `delta_conc`
+        (typically, as computed by an ODE solver),
+        relative to the baseline (pre-reaction) value `baseline_conc`,
+        for the given SINGLE chemical species and SINGLE reaction.
+
+        If the requested concentration change would render the concentration negative,
+        save diagnostic data if diagnostics are enabled, and then
+        raise an Exception of custom type "ExcessiveTimeStepHard"
+
+        :param delta_conc:      The change in concentration that we're considering
+                                    for the specified chemical, in the given reaction
+        :param baseline_conc:   The initial concentration value for that chemical
+
+        [The remaining arguments are ONLY USED for diagnostics and error printing]
+        :param rxn_index:       The index (0-based) to identify the reaction of interest (ONLY USED for error printing)
+        :param species_index:   The index (0-based) to identify the chemical species of interest (ONLY USED for error printing)
+        :param delta_time:      The time duration of the reaction step (ONLY USED for error printing)
+
+        :return:                None.  An Exception is raised if a negative new concentration would result
+                                    from the requested concentration change
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>MACROMOLECULE DYNAMICS</h2>
+
+<a name='UniformCompartment_set_macromolecules'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_macromolecules</td><td>data=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Specify the macromolecules, and their counts, to be included in the system.
+        The fractional occupancy is set to 0, for all binding sites of all the specified macromolecules.
+        Any previous data gets over-written.
+
+        Note: to set a single fractional occupancy value, use set_occupancy()
+
+        :param data:    A dict mapping macromolecule names to their counts
+                            EXAMPLE:  {"M1": 1, "M2": 3, "M3": 1}
+                        If any of the requested macromolecules isn't registered, an Exception will be raised
+                        If data=None, then the set of registered macromolecules is used,
+                            and all their counts are set to 1
+        :return:        None.
+                        The object variables self.macro_system and self.macro_system_state get set
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_get_occupancy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_occupancy</td><td>macromolecule :str, site_number :int</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Get the fractional occupancy at the given binding site of the specified macromolecule.
+
+        :param macromolecule:           Id of a species that represents a large molecule
+        :param site_number:             Integer to identify a binding site on the macromolecule
+        :return:                        A number between 0. and 1., representing the fractional occupancy
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_set_occupancy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_occupancy</td><td>macromolecule :str, site_number :int, fractional_occupancy :float</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Set the fractional occupancy at the given binding site of the specified macromolecule,
+        using the requested value.
+        If the specified macromolecule hasn't yet been added to the dynamical system state,
+        automatically add it with count 1
+
+        :param macromolecule:           Id of a species that represents a large molecule
+        :param site_number:             Integer to identify a binding site on the macromolecule
+        :param fractional_occupancy:    A number between 0. and 1., inclusive
+        :return:                        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_update_occupancy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>update_occupancy</td><td></td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Update the fractional occupancy at all binding sites,
+        based on the current system concentrations of the relevant ligands
+
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_sigmoid'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>sigmoid</td><td>conc: float, Kd: float</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return an estimate of fractional occupancy (between 0 and 1)
+        on a particular binding site on a particular macromolecule,
+        from the concentration of the ligand (such as a Transcription Factor)
+        and its affinity to that binding site.
+
+        A sigmoid curve is expected.
+
+        Based on fig. 3A of the 2019 paper "Low-Affinity Binding Sites and the
+        Transcription Factor Specificity Paradox in Eukaryotes"
+        (https://doi.org/10.1146/annurev-cellbio-100617-062719):
+
+            - at extremely low concentration, the occupancy is 0
+            - when the concentration is 10% of Kd, the occupancy is about 0.1
+            - when the concentration matches Kd, the occupancy is 1/2 by definition
+            - when the concentration is 10 times Kd, the occupancy is about 0.9
+            - at concentrations beyond that, the occupancy saturates to 1.0
+
+        :param conc:    Concentration of the ligand (such as a Transcription Factor), in microMolars
+        :param Kd:      Binding-side Affinity, in microMolars
+        :return:        Estimated binding-site fractional occupancy : a value between
+                            0. (no occupancy at all during the previous time step) and 1. (continuous occupancy)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_logistic'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>logistic</td><td>x :float, x0 = 0., k = 1.</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute the value of the Logistic function, in the range (0, 1), at the given point
+        See: https://en.wikipedia.org/wiki/Logistic_function
+
+        :param x:
+        :param x0:
+        :param k:
+        :return:    The value of the Logistic function at the given point x
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>FOR DIAGNOSTICS</h2>
+
+<a name='UniformCompartment_enable_diagnostics'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>enable_diagnostics</td><td></td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Turn on the diagnostics mode.
+
+        CAUTION: if not done early enough in the simulation, some desired diagnostic data may be missing.
+                 You might consider using the argument  enable_diagnostics=True
+                 when first instantiating UniformCompartment(
+
+        :return: None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_pause_diagnostics'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>pause_diagnostics</td><td></td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Turn off the overall diagnostics mode; existing diagnostics data, if any, is left untouched
+
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_get_diagnostics'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_diagnostics</td><td></td><td>Diagnostics</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :return:    Object of type life123.diagnostics.Diagnostics
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>VISUALIZATION</h2>
+
+<a name='UniformCompartment_describe_state'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>describe_state</td><td></td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Print out various data on the current state of the system, incl. system time
+
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_plot_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>plot_history</td><td>species=None, colors=None, add_colors=None,
+                     title=None, title_prefix=None,
+                     range_x=None, range_y=None,
+                     y_label=None,
+                     vertical_lines_to_add=None, show_intervals=False, show=False</td><td>pgo.Figure</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Using plotly, draw the plots of chemical concentration values over time, based on historical data that gets
+        automatically saved when running reactions.
+
+        Note: if this plot is to be later combined with others, use PlotlyHelper.combine_plots()
+              EXAMPLE:
+                    from life123 import PlotlyHelper
+                    p1 = plot_history(various args, show=False)
+                    p2 = plot_history(various args, show=False)
+                    PlotlyHelper.combine_plots([p1, p2], other optional args)
+
+        :param species:         [OPTIONAL] Id, or list of id's, of the species whose concentration changes are to be plotted;
+                                    if None, then display all, in their index order
+
+        :param colors:          [OPTIONAL] Either a single color (a string with standard plotly name, such as "red"),
+                                    or list of names to use, in the same order as the chemicals of the previous argument;
+                                    if None, then use the colors registered with the species, if present,
+                                    or the hardwired defaults as a last resort.
+                                    If colors were provided or automatically generated, save them with the species data.
+                                    Cannot use if using the `add_colors` argument.
+        :param add_colors:      [OPTIONAL] Either a single color (a string with standard plotly name, such as "red"),
+                                    or list of names to use for species that lack a previously-assigned color.
+                                    If provide, `add_colors` must contain at least as many values as needed to cover all
+                                    the species that lack a registered color
+                                    Any color that gets used will be saved with the species data
+                                    Cannot use if using the `colors` argument.
+
+        :param title:           [OPTIONAL] Title for the plot;
+                                    if None, use default titles that will vary based on the # of reactions; EXAMPLES:
+                                    "Changes in concentrations for 5 reactions"
+                                    "Reaction `A <-> 2 B` .  Changes in concentrations with time"
+                                    "Changes in concentration for `2 S <-> U` and `S <-> X`"
+        :param title_prefix:    [OPTIONAL] If present, it gets prefixed (followed by ".  ") to the title,
+                                    whether the title is specified by the user or automatically generated
+        :param range_x:         [OPTIONAL] list of the form [t_start, t_end], to initially show only a part of the timeline.
+                                    Note: it's still possible to zoom out, and see the excluded portion
+        :param range_y:         [OPTIONAL] list of the form [y_min, y_max], to initially show only a part of the y values.
+                                    Note: it's still possible to zoom out, and see the excluded portion
+        :param y_label:          [OPTIONAL] Caption to use for the y-axis.
+                                    By default, the name in `the chemicals` argument, in square brackets, if only 1 chemical,
+                                    or "Concentration" if more than 1 (a legend also shown)
+        :param vertical_lines_to_add: [OPTIONAL] Ignored if the argument `show_intervals` is specified.
+                                    List or tuple or Numpy array or Pandas series
+                                    of x-coordinates at which to draw thin vertical dotted gray lines.
+                                    If the number of vertical lines is so large as to overwhelm the plot,
+                                    only a sample of them is shown.
+                                    Note that vertical lines, if requested, go into the plot's "layout";
+                                    as a result they might not appear if this plot is later combined with another one.
+        :param show_intervals:  [OPTIONAL] If True, it over-rides any value passed to the `vertical_lines` argument,
+                                    and draws thin vertical dotted gray lines at all the x-coords
+                                    of the data points in the saved history data;
+                                    also, it adds a comment to the title.
+        :param show:            If True, the plot will be shown
+                                    Note: on JupyterLab, simply returning a plot object (without assigning it to a variable)
+                                          leads to it being automatically shown
+
+        :return:                A plotly "Figure" object
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_plot_step_sizes'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>plot_step_sizes</td><td>show_intervals=False</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Using Plotly, draw the plot of the step sizes vs. time
+        (only meaningful when the variable-step option was used).
+        The same scale as plot_history() will be used.
+
+        IMPORTANT: This function requires the diagnostics option to be turned on,
+                   prior to running the simulation, with a call to enable_diagnostics()
+
+        :param show_intervals:  If True, will add to the plot thin vertical dotted gray lines
+                                    at the time steps
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_plot_reaction_network'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>plot_reaction_network</td><td>log_file :str, graphic_component="vue_cytoscape_5"</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Send a plot of the network of reactions to the HTML log file,
+        also including a brief summary of all the reactions.
+
+        ~~~ EXAMPLE of usage ~~~
+            plot_reaction_network(log_file="my_file.htm", graphic_component="vue_cytoscape_5")
+
+        :param log_file:            The name of the file into which to place the HTML code
+                                        to create the interactive network plot.
+                                        The suffix ".htm" will be added if it doesn't end with ".htm" or ".html"
+                                        If the file already exists, it will get overwritten.
+                                        (Note: this file will automatically include an internal reference to the JavaScript
+                                        file specified in `graphic_component`)
+        :param graphic_component:   The name of a Vue component that accepts a "graph_data" argument,
+                                        an object with the following keys
+                                        'nodes', 'edges', 'color_mapping' and 'caption_mapping'
+                                        For more details, see ReactionRegistry.prepare_graph_network()
+        :return:                    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>HISTORY</h2>
+
+<a name='UniformCompartment_enable_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>enable_history</td><td>kind="all", frequency=1, chem_labels=None, take_snapshot=False</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Request history capture, with the specified parameters.
+        If history was already enabled, this function can be used to alter its capture parameters.
+
+        :param kind:            [OPTIONAL] Allowed values are "all" (default),
+                                    "conc" (concentration history), and "rate" (reaction rate history)
+        :param frequency:       [OPTIONAL] How often to capture a snapshot of the data
+                                    (default: at every simulation cycle)
+        :param chem_labels:     [OPTIONAL] List of chemicals to include in the history;
+                                    if None (default), include them all.
+        :param take_snapshot:   If True, a snapshot of the system's current configuration is added to the history
+
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_capture_rate_snapshot'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>capture_rate_snapshot</td><td>step_count=None, caption=None,
+                             force=False, system_time=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Take the reaction rates for the last (current) step of all reactions,
+        stored as a dict in the object property `self.system_rxn_rates`,
+        and save them in the ongoing table storing the "rate history"
+
+        :param step_count:  [OPTIONAL] Step count in the simulation; used to possibly pare down the frequency of snapshot saving
+        :param caption:     [OPTIONAL] String to save as a caption field, alongside the rate fields
+        :param force:       [OPTIONAL] If True, take a snapshot regardless of step_count; default is False
+        :param system_time: [OPTIONAL] If not specified, use the current SYSTEM TIME
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_capture_conc_snapshot'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>capture_conc_snapshot</td><td>step_count=None, caption="", extra=False</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :param step_count:
+        :param caption:
+        :param extra:       [OPTIONAL] If True, it means that this is a special extra capture;
+                                the capture frequency will NOT considered in the
+                                decision about saving it, but an extra check will be performed
+                                to make sure it's not a duplicate of the earlier capture
+
+        :return:                    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_start_csv_log'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>start_csv_log</td><td>log_file :str</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Register the specified filename for all future CSV logs.
+        Any existing file by that name will get over-written.
+
+        :param log_file:Name of a file to use for the CSV logs
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_get_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_history</td><td>t_start=None, t_end=None, head=None, tail=None, t=None, columns=None</td><td>pd.DataFrame</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Retrieve and return a Pandas dataframe with the system history that had been saved
+        using capture_conc_snapshot().
+        Optionally, restrict the result with a start and/or end times,
+        or by limiting to a specified numbers of rows at the end
+
+        :param t_start: [OPTIONAL] Start time in the "SYSTEM TIME" column.  Watch out for roundoff errors!
+        :param t_end:   [OPTIONAL] End time.  Watch out for roundoff errors!
+        :param head:    [OPTIONAL] Number of records to return,
+                                   from the start of the history dataframe.
+        :param tail:    [OPTIONAL] Number of records to consider, from the end of the history dataframe
+        :param t:       [OPTIONAL] Individual time to pluck out from the dataframe;
+                                   the row with closest time will be returned.
+                                   If this parameter is specified, an extra column - called "search_value" -
+                                   is inserted at the beginning of the dataframe.
+                                   If either the "head" or the "tail" arguments are passed, this argument will get ignored
+        :param columns: [OPTIONAL] Name, or list of names, of the column(s) to return; if not specified, all are returned.
+                                   Make sure to include "SYSTEM TIME" in the list, if the time variable needs to be included
+
+        :return:        A Pandas dataframe
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_get_historical_concentrations'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_historical_concentrations</td><td>row=None, t=None, df=None</td><td>np.array</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Typically used to retrieve a system snapshot from its history.
+
+        Return a Numpy array with ALL the chemical concentrations (in their index order)
+        from one row in the given Pandas data frame (by default, the system history);
+        the row can be identified either by it row number, or by the system time.
+
+        :param row: [OPTIONAL] Integer with the zero-based row number of the system history
+                        (which is a Pandas data frame)
+        :param t:   [OPTIONAL] Individual time to pluck out from the dataframe;
+                        the row with closest time will be returned.
+                        Exactly one of "t" and "row" must be specified
+        :param df:  [OPTIONAL] A Pandas data frame with concentration information in columns that have
+                        the names of the chemicals (if None, the system history is used)
+        :return:    A Numpy array of floats.  EXAMPLE: array([200., 40.5])
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_get_rate_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_rate_history</td><td></td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a Pandas dataframe with all the saved reaction rate history, for all reactions.
+
+        Rates refer to reaction products with stoichiometric coefficient 1.
+        To find the rate of change of the concentration of any product,
+        multiply the reaction rate for its stoichiometric coefficient.
+        For reactants, flip the signs.
+
+        :return:    A Pandas dataframe with the following columns:
+                        'SYSTEM TIME', 'rxn0_rate', 'rxn1_rate', ...
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_add_rate_to_conc_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>add_rate_to_conc_history</td><td>rate_name=None, new_rate_name=None</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Merge together the concentration history and a column from the reaction rate history,
+        into a new dataframe.
+        The original histories aren't affected.
+
+        :param rate_name:       [OPTIONAL] Name of a single desired column from the reaction rate history
+                                    EXAMPLE: "rxn4_rate"
+                                    If not specified, all rates are included
+        :param new_rate_name:   [OPTIONAL] New name to assign to the rate_name column above;
+                                    only applicable if rate_name is specified
+        :return:                A Pandas dataframe with all the concentration history,
+                                    and extra columns from the reaction rate history,
+                                    merged by their match of SYSTEM TIME.
+                                    If either history is missing, raise an Exception
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>RESULT ANALYSIS</h2>
+
+<a name='UniformCompartment_is_in_equilibrium'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>is_in_equilibrium</td><td>rxn_index=None, conc=None, tolerance=1, explain=True</td><td>bool|dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Ascertain whether the given concentrations (by default the current System concentrations)
+        are in equilibrium for the specified reactions (by default, check all reactions)
+
+        :param rxn_index:   The integer index (0-based) to identify the reaction of interest;
+                                if None, then check all the reactions
+        :param conc:        Dict with the concentrations of the species involved in the reaction(s).
+                            The keys are the chemical names
+                                EXAMPLE: {'A': 23.9, 'B': 36.1}
+                            If None, then use the current System concentrations instead
+        :param tolerance:   Allowable relative tolerance, as a PERCENTAGE,
+                                to establish satisfactory match with expected values
+        :param explain:     If True, print out details about the analysis,
+                                incl. the formula(s) being used to check the equilibrium
+                                EXAMPLES:   "([C][D]) / ([A][B])"
+                                            "[B] / [A]^2"
+
+        :return:            Return True if ALL the reactions are close enough to an equilibrium,
+                                as allowed by the requested tolerance;
+                                otherwise, return a dict of the form {False: [list of reaction indexes]}
+                                for all the reactions that failed the criterion
+                                EXAMPLE:  {False: [3, 6]}
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_reaction_in_equilibrium'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>reaction_in_equilibrium</td><td>rxn_index :int, conc, tolerance, explain :bool</td><td>bool</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Ascertain whether the given concentrations are in equilibrium for the specified SINGLE reaction;
+        return True or False, accordingly.
+
+        Pathological case: if at least one of the reactants AND at least one of the products have zero
+        concentration, then the reaction is "stuck" - and thus regarded in "equilibrium"
+
+        :param rxn_index:   The integer index (0-based) to identify the reaction of interest
+        :param conc:        Dictionary with the concentrations of the species involved in the reaction.
+                            The keys are the chemical names
+                                EXAMPLE: {'A': 23.9, 'B': 36.1}
+        :param tolerance:   Allowable relative tolerance, as a PERCENTAGE,
+                                to establish satisfactory match with expected values
+        :param explain:     If True, print out the formula being used, as well as the concentrations (reactants, then products)
+                                and some other info.
+                                EXAMPLES of formulas:   "([C][D]) / ([A][B])"
+                                                        "[B] / [A]^2"
+        :return:            True if the given reaction is close enough to an equilibrium,
+                                as allowed by the requested tolerance
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_find_equilibrium_conc'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>find_equilibrium_conc</td><td>rxn_index :int</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Determine the equilibrium concentrations that would be eventually reached
+        by the chemicals of this reaction,
+        given the specified concentrations,
+        IN THE ABSENCE of any other reaction.
+
+        :param rxn_index:   The integer index (0-based) to identify the reaction of interest
+        :return:            A dictionary of the equilibrium concentrations of the
+                                chemicals involved in the specified reaction
+                                EXAMPLE:  {'A': 24.0, 'B': 36.0, 'C': 1.8}
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+<a name='UniformCompartment_reach_threshold'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>reach_threshold</td><td>chem :str, threshold</td><td>Union[float, None]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :param chem:        The name of the chemical of interest
+        :param threshold:   A number with the concentration value being sought
+        :return:            The time at which the linearly-interpolated concentration of the specified chemical
+                                first reaches the given threshold;
+                                or None if it never does (in which case a message is printed)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_curve_intersect'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>curve_intersect</td><td>chem1 :str, chem2 :str, t_start, t_end, explain=False</td><td>(float, float)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Find and return the intersection of the concentrations of the chemicals chem1 and chem2,
+        in the time interval [t_start, t_end]
+        If more than one is present, only the first (smallest value of x-coord) one will be returned;
+        so, the specified time interval should be narrow enough to bracket the intersection of interest
+
+        :param chem1:   The name of the 1st chemical of interest
+        :param chem2:   The name of the 2nd chemical of interest
+        :param t_start: The start of the time interval being considered
+        :param t_end:   The end of the time interval being considered
+        :param explain: [OPTIONAL] If True, print out some details of the computation
+        :return:        The pair (time of intersection, common value) ;
+                            if not found, a message is printed, and None is returned
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='UniformCompartment_extract_delta_concentrations'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>extract_delta_concentrations</td><td>df, row_from :int, row_to :int, chem_list: [str]</td><td>np.array</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Extract the concentration changes of the specified chemical species from a Pandas dataframe
+        of concentration values
+
+        EXAMPLE:  extract_delta_concentrations(my_dataframe, 7, 8, ['A', 'B'])
+
+        :param df:          A Pandas dataframe of concentration values (it MUST contain columns
+                                with the names given in chem_list
+        :param row_from:    Row number of the first row of data we're interested in
+        :param row_to:      Row number of the last row of data we're interested in
+        :param chem_list:   A list of names of chemicals
+
+        :return:            A Numpy array of floats
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+
+
+
+
+
+
+</div>  <!-- scroll-canvas -->
+
+</body>
+</html>

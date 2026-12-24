@@ -1,0 +1,73 @@
+div.experiment {
+	-webkit-border-radius: 20px;
+	-moz-border-radius: 20px;
+	border-radius: 20px;
+	-webkit-box-shadow: 4px 4px 5px #808080;
+	-moz-box-shadow: 4px 4px 5px #808080;
+	box-shadow: 4px 4px 5px #808080;
+	
+	background-image: -moz-linear-gradient(top, #E0FFFF, #E6E6FA);
+	background-image: -webkit-gradient(linear, left bottom, left top, color-stop(0.00, #E4F0FC), color-stop(1.0, #E6E6FA));
+
+	background-color: #DDDDDD;
+	padding: 5px;
+	margin-bottom:12px;
+	margin-right:15px;
+	
+	font-family: Verdana, Geneva, sans-serif;
+	color: #888888;
+	text-align: center;
+	
+	width: 440px;
+	display: inline-block;
+	vertical-align: top;
+}
+
+
+div.highlight {     /* Put a highlight around the experiment box */
+    border: 5px yellow solid;
+}
+
+button.highlight {
+    background: yellow
+}
+
+
+
+
+/*  BLOCKQUOTE.  
+	Courtesy of Jaime (jimmycow): https://codepen.io/jimmycow/pen/LmjVaz 
+ */
+
+@import url(https://fonts.googleapis.com/css?family=Open+Sans:400italic);
+.otro-blockquote {
+  font-size: 1.2em;
+  width:60%;
+  margin:30px auto;
+  font-family:Open Sans;
+  font-style:italic;
+  color: #555555;
+  padding:1.2em 30px 1.2em 75px;
+  border-left:8px solid #78C0A8 ;
+  line-height:1.6;
+  position: relative;
+  background:#EDEDED;
+}
+
+.otro-blockquote::before {
+  font-family:Arial;
+  content: "\201C";
+  color:#78C0A8;
+  font-size:4em;
+  position: absolute;
+  left: 10px;
+  top:-10px;
+}
+
+.otro-blockquote span {	/* Use for attribution */
+  display:block;
+  color:#333333;
+  font-style: normal;
+  font-weight: bold;
+  margin-top:1em;
+}

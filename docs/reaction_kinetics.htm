@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life123 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../common.css">
+    <link rel="stylesheet" type="text/css" href="docs.css">
+</head>
+
+<body>
+
+<div class='navmenu-header'>
+    <span style='font-weight:bold'><a href='/guide' title='Life123 Guide'>Life123 Guide</a></span>
+    <a style='margin-left:100px' href='#'>^TOP</a> 
+</div>
+
+<div class="scroll-canvas">
+
+
+
+<h1>ReactionKinetics &ndash; Reference Guide</h1>
+
+<p>
+<i>This guide is for versions 1.0.0rc.6+ (Release Candidate)</i>
+</p>
+
+
+<p style="margin-top:30px; font-size:22px">
+<a href="https://github.com/BrainAnnex/life123/blob/main/life123/reaction_kinetics.py" target="_blank">Source code</a>
+</p>
+
+ 
+
+
+<div class='sidebar-left'>
+
+    <br><a href='#ReactionKinetics' style='font-weight:bold; font-size:18px'>Class ReactionKinetics</a><br>
+    <a href='#ReactionKinetics_solve_exactly' style='margin-left:40px'>solve_exactly</a><br>
+    <a href='#ReactionKinetics_exact_solution_unimolecular_reversible' style='margin-left:40px'>exact_solution_unimolecular_reversible</a><br>
+    <a href='#ReactionKinetics_exact_solution_unimolecular_irreversible' style='margin-left:40px'>exact_solution_unimolecular_irreversible</a><br>
+    <a href='#ReactionKinetics_approx_solution_synthesis_rxn' style='margin-left:40px'>approx_solution_synthesis_rxn</a><br>
+    <a href='#ReactionKinetics_exact_solution_synthesis_rxn' style='margin-left:40px'>exact_solution_synthesis_rxn</a><br>
+    <a href='#ReactionKinetics_estimate_rate_constants_simple' style='margin-left:40px'>estimate_rate_constants_simple</a><br>
+    <a href='#ReactionKinetics_estimate_rate_constants_synthesis' style='margin-left:40px'>estimate_rate_constants_synthesis</a><br>
+    <a href='#ReactionKinetics_compute_reaction_rate' style='margin-left:40px'>compute_reaction_rate</a><br>
+    <a href='#ReactionKinetics_compute_reaction_rate_first_order' style='margin-left:40px'>compute_reaction_rate_first_order</a><br>
+    <a href='#ReactionKinetics_compute_reaction_quotient' style='margin-left:40px'>compute_reaction_quotient</a><br>
+
+    <br><a href='#VariableTimeSteps' style='font-weight:bold; font-size:18px'>Class VariableTimeSteps</a><br>
+    <a href='#VariableTimeSteps___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#VariableTimeSteps_set_thresholds' style='margin-left:40px'>set_thresholds</a><br>
+    <a href='#VariableTimeSteps_delete_thresholds' style='margin-left:40px'>delete_thresholds</a><br>
+    <a href='#VariableTimeSteps_display_value_against_thresholds' style='margin-left:40px'>display_value_against_thresholds</a><br>
+    <a href='#VariableTimeSteps_display_value_against_thresholds_single_rule' style='margin-left:40px'>display_value_against_thresholds_single_rule</a><br>
+    <a href='#VariableTimeSteps_set_step_factors' style='margin-left:40px'>set_step_factors</a><br>
+    <a href='#VariableTimeSteps_show_adaptive_parameters' style='margin-left:40px'>show_adaptive_parameters</a><br>
+    <a href='#VariableTimeSteps_use_adaptive_preset' style='margin-left:40px'>use_adaptive_preset</a><br>
+    <a href='#VariableTimeSteps_adjust_timestep' style='margin-left:40px'>adjust_timestep</a><br>
+    <a href='#VariableTimeSteps_relative_significance' style='margin-left:40px'>relative_significance</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>NORMS:</span><br>
+    <a href='#VariableTimeSteps_reset_norm_usage_stats' style='margin-left:40px'>reset_norm_usage_stats</a><br>
+    <a href='#VariableTimeSteps_increase_norm_count' style='margin-left:40px'>increase_norm_count</a><br>
+    <a href='#VariableTimeSteps_norm_A' style='margin-left:40px'>norm_A</a><br>
+    <a href='#VariableTimeSteps_norm_B' style='margin-left:40px'>norm_B</a><br>
+    <a href='#VariableTimeSteps_norm_C' style='margin-left:40px'>norm_C</a><br>
+    <a href='#VariableTimeSteps_norm_D' style='margin-left:40px'>norm_D</a><br>
+
+<br>
+</div>    <!-- sidebar-left -->
+
+
+
+
+<a name='ReactionKinetics'></a>
+<h1 class='class-name'>Class ReactionKinetics</h1>
+<pre>
+    Static methods about reactions kinetics
+</pre>
+
+
+<a name='ReactionKinetics_solve_exactly'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>solve_exactly</td><td>rxn, A0 :float, B0 :float, t_arr</td><td>(np.array, np.array)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the exact solution of the given reaction,
+        PROVIDED that it is a 1st Order Reaction of the type A <=> B.
+
+        Use the given initial conditions,
+        and return the solutions sampled at the specified times.
+
+        For details, see https://life123.science/reactions
+
+        :param rxn:     Object of type "ReactionGeneric", containing data for the reaction of interest
+        :param A0:      Initial concentration of the reactant A
+        :param B0:      Initial concentration of the product B
+        :param t_arr:   A Numpy array with the desired times at which the solutions are desired
+        :return:        A pair of Numpy arrays with, respectively, the concentrations of A and B
+                            at the times given by the argument t_arr
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionKinetics_exact_solution_unimolecular_reversible'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>exact_solution_unimolecular_reversible</td><td>kF, kR, A0, B0, t_arr :np.ndarray</td><td>(np.ndarray, np.ndarray)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the exact solution of the reversible 1st Order Reaction A <=> B,
+        with the specified parameters,
+        sampled at the given times.
+
+        For details, see https://life123.science/reactions
+
+        :param kF:      Forward reaction rate constant
+        :param kR:      Reverse reaction rate constant
+        :param A0:      Initial concentration of the reactant A
+        :param B0:      Initial concentration of the product B
+        :param t_arr:   A Numpy array with the desired times at which the solutions are to be determined
+
+        :return:        A pair of Numpy arrays with, respectively, the concentrations of A and B
+                            at the times given by the argument t_arr
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionKinetics_exact_solution_unimolecular_irreversible'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>exact_solution_unimolecular_irreversible</td><td>kF, A0, B0, t_arr :np.ndarray</td><td>(np.ndarray, np.ndarray)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the exact solution of the irreversible 1st Order Reaction A => B,
+        with the specified parameters,
+        sampled at the given times.
+
+        For details, see https://life123.science/reactions
+
+        :param kF:      Forward reaction rate constant (the reverse one is taken to be zero)
+        :param A0:      Initial concentration of the reactant A
+        :param B0:      Initial concentration of the product B
+        :param t_arr:   A Numpy array with the desired times at which the solutions are to be determined
+
+        :return:        A pair of Numpy arrays with, respectively, the concentrations of A and B
+                            at the times given by the argument t_arr
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionKinetics_approx_solution_synthesis_rxn'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>approx_solution_synthesis_rxn</td><td>kF, kR, A0, B0, C0, t_arr :np.ndarray</td><td>(np.ndarray, np.ndarray, np.ndarray)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the approximate analytical solution, by way of exponentials,
+        of the reversible 2nd Order Reaction A + B <=> C,
+        with the specified parameters, sampled at the given times.
+
+        :param kF:      Forward reaction rate constant (cannot be zero)
+        :param kR:      Reverse reaction rate constant
+        :param A0:      Initial concentration of the 1st reactant A
+        :param B0:      Initial concentration of the 2nd reactant B
+        :param C0:      Initial concentration of the product C
+        :param t_arr:   A Numpy array with the desired times at which the solutions are desired
+
+        :return:        A pair of Numpy arrays with, respectively, the concentrations of A and B
+                            at the times given by the argument t_arr
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionKinetics_exact_solution_synthesis_rxn'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>exact_solution_synthesis_rxn</td><td>kF, kR, A0, B0, C0, t_arr</td><td>(np.ndarray, np.ndarray, np.ndarray)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the exact solution of the reversible 2nd Order Reaction A + B <=> C,
+        with the specified parameters,
+        sampled at the given times.
+
+        :param kF:      Forward reaction rate constant
+        :param kR:      Reverse reaction rate constant
+        :param A0:      Initial concentration of the 1st reactant A
+        :param B0:      Initial concentration of the 2nd reactant B
+        :param C0:      Initial concentration of the product C
+        :param t_arr:   A Numpy array with the desired times at which the solutions are desired
+
+        :return:        A triplet of Numpy arrays with, respectively, the concentrations of A, B and C
+                            at the times given by the argument t_arr
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionKinetics_estimate_rate_constants_simple'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>estimate_rate_constants_simple</td><td>t :np.ndarray,
+                                       A_conc :np.ndarray, B_conc :np.ndarray,
+                                       reactant_name="Reactant", product_name="Product"</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Estimate the rate constants for a 1-st order reaction of the type A <-> B,
+        given time evolution of [A] and [B] on a grid of time points (the points don't need to be equally spaced),
+        and create a plot to show the fit
+
+        IMPORTANT : This is for reactions with a 1:1 stoichiometry between the given reactant and product
+
+        :param t:               A numpy array of time grid points at which the other functions are specified
+                                    (the points do not need to be equally-spaced)
+        :param A_conc:          A numpy array of the concentrations of the reactant, at the times in the array t
+        :param B_conc:          A numpy array of the concentrations of the product, at the times in the array t
+        :param reactant_name:   [OPTIONAL] The name of the reactant (for display purposes)
+        :param product_name:    [OPTIONAL] The name of the product (for display purposes)
+        :return:                A plotly "Figure" object.  The estimated rate constants are printed out
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionKinetics_estimate_rate_constants_synthesis'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>estimate_rate_constants_synthesis</td><td>t :np.ndarray,
+                                          A_conc :np.ndarray, B_conc :np.ndarray, C_conc :np.ndarray,
+                                          reactants :[str, str], product :str</td><td>pgo.Figure</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Estimate the rate constants for a 1-st order association (synthesis) reaction of the type A + B <-> C,
+        given time evolution of [A], [B] and [C] on a grid of time points (don't need to be equally spaced)
+
+        IMPORTANT : This is for reactions with a 1:1:1 stoichiometry
+
+        :param t:           A numpy array of time grid points where the other functions are specified
+        :param A_conc:      A numpy array of the concentrations of the reactant, at the times in the array t
+        :param B_conc:
+        :param C_conc:
+        :param reactants:   [OPTIONAL] A list with the names of the 2 reactants, in order (for display purposes)
+        :param product:     [OPTIONAL] The name of the product (for display purposes)
+        :return:            A plotly "Figure" object.  The estimated rate constants are printed out
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionKinetics_compute_reaction_rate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>compute_reaction_rate</td><td>reactant_data :[(str, int)], product_data :[(str, int)],
+                              kF :float, kR :float, reversible :bool,
+                              conc_dict :dict</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Given a SINGLE reaction, and the specified concentrations of chemicals,
+        compute its initial reaction's "rate" (aka "velocity"),
+        i.e. its "forward rate" minus its "reverse rate",
+        at the start of the time step.
+
+        This function is to be used for elementary, or non-elementary,
+        reactions that follow the familiar "Rate Laws".
+
+        For background info:  https://life123.science/reactions
+
+        :param reactant_data:   List of PAIRS of the form (label of reactant , order of reaction with respect to it)
+        :param product_data:    List of PAIRS of the form (label of reaction product , order of reaction with respect to it)
+        :param kF:              Forward reaction rate
+        :param kR:              Reverse reaction rate; ignored if irreversible
+        :param reversible:      True if the reaction is reversible; False otherwise
+        :param conc_dict:       A dict mapping chemical labels to their concentrations,
+                                    for all the chemicals involved in the given reaction
+                                    EXAMPLE:  {"B": 1.5, "F": 31.6, "D": 19.9}
+
+        :return:            The differences between the reaction's forward and reverse rates
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionKinetics_compute_reaction_rate_first_order'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>compute_reaction_rate_first_order</td><td>reactants :[str], products :[str],
+                                          kF :float, kR :float, reversible :bool,
+                                          conc_dict :dict</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Given a SINGLE reaction, in 1st order to all its chemical species,
+        and the specified concentrations of chemicals,
+        compute its initial reaction's "rate" (aka "velocity"),
+        i.e. its "forward rate" minus its "reverse rate",
+        at the start of the time step.
+
+        :param reactants:   List of labels of the reactants
+        :param products:    List of labels of the products of the reaction
+        :param kF:          Forward reaction rate
+        :param kR:          Reverse reaction rate; ignored if irreversible
+        :param reversible:  True if the reaction is reversible; False otherwise
+        :param conc_dict:   A dict mapping chemical labels to their concentrations,
+                                for all the chemicals involved in the given reaction
+                                EXAMPLE:  {"B": 1.5, "F": 31.6, "D": 19.9}
+
+        :return:            The differences between the reaction's forward and reverse rates
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionKinetics_compute_reaction_quotient'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>compute_reaction_quotient</td><td>reactant_data :[(str, int)], product_data :[(str, int)],
+                                  conc, explain=False</td><td>Union[np.double, Tuple[np.double, str]]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute the "Reaction Quotient" (aka "Mass–action Ratio"),
+        for the reaction with the specified parameters,
+        given the concentrations of chemicals involved in the reaction
+
+        :param reactant_data:   List of PAIRS of the form (label of reactant , order of reaction with respect to it)
+        :param product_data:    List of PAIRS of the form (label of reaction product , order of reaction with respect to it)
+        :param conc:            Dictionary with the concentrations of the species involved in the reaction.
+                                The keys are the chemical labels
+                                    EXAMPLE: {'A': 23.9, 'B': 36.1}
+        :param explain:         If True, it also returns the math formula being used for the computation
+                                    EXAMPLES:   "([C][D]) / ([A][B])"
+                                                "[B] / [A]^2"
+
+        :return:                If explain is False, return value for the "Reaction Quotient" (aka "Mass–action Ratio");
+                                    if True, return a pair with that quotient and a string with the math formula that was used.
+                                    Note that the reaction quotient is a Numpy scalar that might be np.inf or np.nan
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><br><hr><a name='VariableTimeSteps'></a>
+<h1 class='class-name'>Class VariableTimeSteps</h1>
+<pre>
+    Methods for managing variable time steps during reactions
+    </pre>
+
+
+<a name='VariableTimeSteps___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td></td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre></pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_set_thresholds'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_thresholds</td><td>norm :str, low=None, high=None, abort=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Create or update a rule based on the given norm
+        (simulation parameters that affect the adaptive variable step sizes.)
+        If no rule with the specified norm was previously set, it will be added.
+
+        All None values in the arguments are ignored.
+
+        :param norm:    The name of the "norm" (criterion) being used - either a previously-set one or not
+        :param low:     The value below which the norm is considered to be good (and the variable steps are being made larger);
+                            if None, it doesn't get changed
+        :param high:    The value above which the norm is considered to be excessive (and the variable steps get reduced);
+                            if None, it doesn't get changed
+        :param abort:   The value above which the norm is considered to be dangerously large (and the last variable step gets
+                            discarded and back-tracked with a smaller size) ;
+                            if None, it doesn't get changed
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_delete_thresholds'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>delete_thresholds</td><td>norm :str, low=False, high=False, abort=False</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Delete one or more of the threshold values associated to a rule using the specified norm.
+        If none of the threshold values remains in place, the whole rule gets eliminated altogether.
+        Attempting to delete something not present, will raise an Exception
+
+        :param norm:    The name of the "norm" (criterion) being used - for a previously-set rule
+        :param low:     If True, this threshold value will get deleted
+        :param high:    If True, this threshold value will get deleted
+        :param abort:   If True, this threshold value will get deleted
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_display_value_against_thresholds'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>display_value_against_thresholds</td><td>all_norms</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :param all_norms:
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_display_value_against_thresholds_single_rule'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>display_value_against_thresholds_single_rule</td><td>rule :dict, value</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Examine how the specified value fits
+        relatively to the 'low', 'high', and 'abort' stored in the given rule
+
+        :param rule:    A dict that must contain the key 'norm',
+                            and may contain the keys: 'low', 'high', and 'abort'
+                            (referring to 3 increasingly-high thresholds)
+        :param value:   Either None, or a number to compare to the thresholds
+        :return:        A string that visually highlights the relative position of the value
+                            relatively to the given thresholds
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_set_step_factors'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_step_factors</td><td>upshift=None, downshift=None, abort=None, error=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Over-ride current values for simulation parameters that affect the adaptive variable step sizes.
+        Values not explicitly passed will remain the same.
+
+        :param upshift:     Fraction by which to increase the variable step size
+        :param downshift:   Fraction by which to decrease the variable step size
+        :param abort:       Fraction by which to decrease the variable step size in cases of step re-do
+        :param error:       Fraction by which to decrease the variable step size in cases of error
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_show_adaptive_parameters'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>show_adaptive_parameters</td><td></td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Print out the current values for the adaptive time-step parameters
+
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_use_adaptive_preset'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>use_adaptive_preset</td><td>preset :str</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Lets the user choose a preset to use from now on, unless later explicitly changed,
+        for use in ALL reaction simulations involving adaptive time steps.
+        The preset will affect the degree to which the simulation will be "risk-taker" vs. "risk-averse" about
+        taking larger steps.
+
+        Note:   for more control, use set_thresholds() and set_step_factors()
+
+                For example, using the "mid" preset is the same as issuing:
+                    ReactionKinetics.set_thresholds(norm="norm_A", low=0.5, high=0.8, abort=1.44)
+                    ReactionKinetics.set_thresholds(norm="norm_B", low=0.08, high=0.5, abort=1.5)
+                    ReactionKinetics.set_step_factors(upshift=1.2, downshift=0.5, abort=0.4, error=0.25)
+
+        :param preset:  String with one of the available preset names;
+                            allowed values are (in generally-increasing speed):
+                            'heavy_brakes', 'slower', 'slow', 'mid', 'fast'
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_adjust_timestep'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>adjust_timestep</td><td>n_chems: int, indexes_of_active_chemicals :[int],
+                        delta_conc: np.array, baseline_conc=None, prev_conc=None,</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Computes some measures of the change of concentrations, from the last step, in the context of the
+        baseline initial concentrations of that same step, and the concentrations in the step before that.
+        Based on the magnitude of the measures, propose a course of action about what to do for the next step.
+
+        :param n_chems:         The total number of registered chemicals - exclusive of water and of macro-molecules
+        :param indexes_of_active_chemicals: The ordered list (numerically sorted) of the INDEX numbers of all the chemicals
+                                                involved in ANY of the registered reactions,
+                                                but NOT counting chemicals that always appear in a catalytic role in all the reactions they
+                                                participate in
+
+        :param delta_conc:      A numpy array of changes in concentrations for the chemicals of interest,
+                                    across a simulation time step (typically, the current step a run in progress)
+        :param baseline_conc:   A numpy array of baseline concentration values for those same chemicals,
+                                    prior to the above change, at the start of a simulation time step
+        :param prev_conc:       A numpy array of concentration values for those same chemicals,
+                                    in the step prior to the current one (i.e. an "archive" value)
+        :return:                A dict:
+                                    "action"           - String with the name of the computed recommended action:
+                                                            either "low", "stay", "high" or "abort"
+                                    "step_factor"      - A factor by which to multiply the time step at the next iteration round;
+                                                            if no change is deemed necessary, 1
+                                    "norms"            - A dict of all the computed norm name/values (any of the norms, except norm_A,
+                                                            may be missing)
+                                    "applicable_norms" - The name of the norm that triggered the decision; if all norms were involved,
+                                                            it will be "ALL"
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_relative_significance'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>relative_significance</td><td>value :float, baseline :float</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Estimate, in a loose categorical fashion, the magnitude of the quantity "value"
+        in proportion to the quantity "baseline".
+        Both are assumed non-negative (NOT checked.)
+        Return one of:
+            "S" ("Small" ; up to 1/2 the size)
+            "C" ("Comparable" ; from 1/2 to double)
+            "L" ("Large" ; over double the size)
+        This method is meant for large-scale computations, and on purpose avoids doing divisions.
+
+        NOT IN CURRENT ACTIVE USAGE (in former use for the discontinued substep implementation)
+
+        :param value:
+        :param baseline:
+        :return:        An assessment of relative significance, as one of
+                        "S" ("Small"), "C" ("Comparable"), "L" ("Large")
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>NORMS</h2>
+
+<a name='VariableTimeSteps_reset_norm_usage_stats'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>reset_norm_usage_stats</td><td></td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Reset the count of the number of times that each norm got involved in step-size decision
+
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_increase_norm_count'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>increase_norm_count</td><td>norm_name :str</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :param norm_name:
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_norm_A'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>norm_A</td><td>delta_conc :np.array</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a measure of system change, based on the average concentration changes
+        of ALL the specified chemicals across a time step, adjusted for the number of chemicals.
+        A square-of-sums computation (the square of an L2 norm) is used.
+
+        :param delta_conc:  A Numpy array with the concentration changes
+                                of the chemicals of interest across a time step
+        :return:            A measure of change in the concentrations across the simulation step
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_norm_B'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>norm_B</td><td>baseline_conc: np.array, delta_conc: np.array</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a measure of system change, based on the max absolute relative concentration
+        change of all the chemicals across a time step (based on an L infinity norm - but disregarding
+        any baseline concentration that is very close to zero)
+
+        :param baseline_conc:   A Numpy array with the concentration of the chemicals of interest
+                                    at the start of a simulation time step
+        :param delta_conc:      A Numpy array with the concentration changes
+                                    of the chemicals of interest across a time step
+        :return:                A measure of change in the concentrations across the simulation step
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_norm_C'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>norm_C</td><td>prev_conc: np.array, baseline_conc: np.array, delta_conc: np.array</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a measure of system short-period oscillation; larger values might be heralding
+        onset of simulation instability
+
+        :param prev_conc:       A numpy array with the concentration of the chemicals of interest,
+                                    in the step prior to the current one (i.e. an "archive" value)
+        :param baseline_conc:   A Numpy array with the concentration of the chemicals of interest
+                                    at the start of a simulation time step
+        :param delta_conc:      A Numpy array with the concentration changes
+                                    of the chemicals of interest across a time step
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='VariableTimeSteps_norm_D'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>norm_D</td><td>prev_conc: np.array, baseline_conc: np.array, delta_conc: np.array</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a measure of curvature in the concentration vs. time curves; larger values might be heralding
+        onset of simulation instability
+
+        :param prev_conc:       A numpy array with the concentration of the chemicals of interest,
+                                    in the step prior to the current one (i.e. an "archive" value)
+        :param baseline_conc:   A Numpy array with the concentration of the chemicals of interest
+                                    at the start of a simulation time step
+        :param delta_conc:      A Numpy array with the concentration changes
+                                    of the chemicals of interest across a time step
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+</div>  <!-- scroll-canvas -->
+
+</body>
+</html>

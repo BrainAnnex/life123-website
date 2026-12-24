@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life123 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../common.css">
+    <link rel="stylesheet" type="text/css" href="docs.css">
+</head>
+
+<body>
+
+<div class='navmenu-header'>
+    <span style='font-weight:bold'><a href='/guide' title='Life123 Guide'>Life123 Guide</a></span>
+    <a style='margin-left:100px' href='#'>^TOP</a> 
+</div>
+
+<div class="scroll-canvas">
+
+
+
+<h1>BioSim2D &ndash; Reference Guide</h1>
+
+<p>
+<i>This guide is for versions 1.0.0<b>rc.6+</b> (Release Candidate)</i>
+</p>
+
+
+<p style="margin-top:30px; font-size:24px">
+<a href="https://github.com/BrainAnnex/life123/blob/main/life123/bio_sim_2d.py" target="_blank">Source code</a>
+</p>
+
+
+
+
+<div class='sidebar-left'>
+
+    <br><a href='#BioSim2D' style='font-weight:bold; font-size:18px'>Class BioSim2D</a><br>
+    <a href='#BioSim2D___init__' style='margin-left:40px'>__init__</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>VIEW SYSTEM:</span><br>
+    <a href='#BioSim2D_system_size' style='margin-left:40px'>system_size</a><br>
+    <a href='#BioSim2D_get_system_time' style='margin-left:40px'>get_system_time</a><br>
+    <a href='#BioSim2D_get_chem_data' style='margin-left:40px'>get_chem_data</a><br>
+    <a href='#BioSim2D_get_reactions' style='margin-left:40px'>get_reactions</a><br>
+    <a href='#BioSim2D_system_snapshot_arr_xy' style='margin-left:40px'>system_snapshot_arr_xy</a><br>
+    <a href='#BioSim2D_system_snapshot' style='margin-left:40px'>system_snapshot</a><br>
+    <a href='#BioSim2D_bin_concentration' style='margin-left:40px'>bin_concentration</a><br>
+    <a href='#BioSim2D_describe_state' style='margin-left:40px'>describe_state</a><br>
+    <a href='#BioSim2D_lookup_species' style='margin-left:40px'>lookup_species</a><br>
+    <a href='#BioSim2D_bin_snapshot_array' style='margin-left:40px'>bin_snapshot_array</a><br>
+    <a href='#BioSim2D_selected_concentrations' style='margin-left:40px'>selected_concentrations</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>UPDATE SYSTEM:</span><br>
+    <a href='#BioSim2D_assert_valid_bin' style='margin-left:40px'>assert_valid_bin</a><br>
+    <a href='#BioSim2D_set_bin_conc' style='margin-left:40px'>set_bin_conc</a><br>
+    <a href='#BioSim2D_inject_conc_to_bin' style='margin-left:40px'>inject_conc_to_bin</a><br>
+    <a href='#BioSim2D_set_bin_conc_all_species' style='margin-left:40px'>set_bin_conc_all_species</a><br>
+    <a href='#BioSim2D_set_species_conc' style='margin-left:40px'>set_species_conc</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>UTILITIES:</span><br>
+    <a href='#BioSim2D_check_mass_conservation' style='margin-left:40px'>check_mass_conservation</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>HISTORY:</span><br>
+    <a href='#BioSim2D_enable_history' style='margin-left:40px'>enable_history</a><br>
+    <a href='#BioSim2D_get_bin_history' style='margin-left:40px'>get_bin_history</a><br>
+    <a href='#BioSim2D_capture_snapshot' style='margin-left:40px'>capture_snapshot</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>SIMULATIONS:</span><br>
+    <a href='#BioSim2D_diffuse' style='margin-left:40px'>diffuse</a><br>
+    <a href='#BioSim2D_diffuse_step' style='margin-left:40px'>diffuse_step</a><br>
+    <a href='#BioSim2D_diffuse_step_single_species' style='margin-left:40px'>diffuse_step_single_species</a><br>
+    <a href='#BioSim2D_convolution_5_point_stencil' style='margin-left:40px'>convolution_5_point_stencil</a><br>
+    <a href='#BioSim2D_react' style='margin-left:40px'>react</a><br>
+    <a href='#BioSim2D_reaction_step' style='margin-left:40px'>reaction_step</a><br>
+    <a href='#BioSim2D_react_diffuse' style='margin-left:40px'>react_diffuse</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>VISUALIZATION:</span><br>
+    <a href='#BioSim2D_heatmap_single_chem_greyscale' style='margin-left:40px'>heatmap_single_chem_greyscale</a><br>
+    <a href='#BioSim2D_heatmap_single_chem' style='margin-left:40px'>heatmap_single_chem</a><br>
+    <a href='#BioSim2D_system_heatmaps' style='margin-left:40px'>system_heatmaps</a><br>
+    <a href='#BioSim2D_plot_history_single_bin' style='margin-left:40px'>plot_history_single_bin</a><br>
+
+    <br><a href='#System2D' style='font-weight:bold; font-size:18px'>Class System2D</a><br>
+    <a href='#System2D___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#System2D___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#System2D_uses_membranes' style='margin-left:40px'>uses_membranes</a><br>
+    <a href='#System2D_delete_membranes' style='margin-left:40px'>delete_membranes</a><br>
+    <a href='#System2D_add_membrane' style='margin-left:40px'>add_membrane</a><br>
+    <a href='#System2D_set_permeability' style='margin-left:40px'>set_permeability</a><br>
+    <a href='#System2D_change_permeability' style='margin-left:40px'>change_permeability</a><br>
+
+<br>
+</div>    <!-- sidebar-left -->
+
+
+
+
+<a name='BioSim2D'></a>
+<h1 class='class-name'>Class BioSim2D</h1>
+<pre>
+    2D simulations of diffusion and reactions.
+    Early implementation of membranes.
+    </pre>
+
+
+<a name='BioSim2D___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>x_bins :int, y_bins :int, chem_data=None, reaction_handler=None</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        :param x_bins:          The bin size in the x-coordinates.  Notice that this is the number of COLUMNS in the data matrix
+        :param y_bins:          The bin size in the y-coordinates.  Notice that this is the number of ROWS in the data matrix
+
+        [At least one of the 2 following arguments must be provided]
+        :param chem_data:       [OPTIONAL] Object of class "ChemData";
+                                    if not specified, it will get extracted
+                                    from the "UniformCompartment" class (if passed to the next argument)
+        :param reaction_handler:[OPTIONAL] Object of class "UniformCompartment";
+                                    if not specified, it'll get instantiated here
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>VIEW SYSTEM</h2>
+
+<a name='BioSim2D_system_size'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>system_size</td><td></td><td>(int, int)</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a pair of integers with the system sizes in the x- and y-dimensions
+        Note: the bin numbers start with 0
+
+        :return:    The pair (x-dimension, y-dimension)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_get_system_time'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_system_time</td><td></td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the current system time
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_get_chem_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_chem_data</td><td></td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+
+        :return:    An Object of type "ChemData"
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_get_reactions'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_reactions</td><td></td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return all the associated reactions
+
+        :return:    Object ot type "Reactions" (with data about all the reactions)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_system_snapshot_arr_xy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>system_snapshot_arr_xy</td><td>chem_label=None, chem_index=None</td><td>np.ndarray</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a snapshot of all the concentrations of the given chemical species,
+        across ALL BINS, as a Numpy array in XY coordinates.
+        IMPORTANT: the rows of the matrix store the x-coordinates, and the columns store the y-coordinates;
+                   so, this matrix is the TRANSPOSE of the X-Y cartesian representation
+        If a Pandas dataframe is desired, for a single chemical, use system_snapshot()
+
+        :param chem_label:  String with the label to identify the chemical of interest
+        :param chem_index:  Integer to identify the chemical of interest.  Cannot specify both chem_label and chem_index
+        :return:            A 2-D Numpy array of concentration values in XY coordinates
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_system_snapshot'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>system_snapshot</td><td>chem_label=None, chem_index=None, cartesian=True</td><td>pd.DataFrame</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a snapshot of all the concentrations of the given chemical species,
+        across ALL BINS, in a grid XY coordinate system, as a Pandas dataframe.
+        The columns of the dataframe are the x-coordinates, increasing to the right.
+        The rows of the the dataframe are the y-coordinates, by default increasing in the up direction (earlier rows)
+
+        :param chem_label:  String with the label to identify the chemical of interest
+        :param chem_index:  Integer to identify the chemical of interest.  Cannot specify both chem_label and chem_index
+        :param cartesian:   If True (default) a Cartesian grid coordinate is used, with y-bin numbers increasing up
+        :return:            A Pandas dataframe with the concentration data for the single specified chemical;
+                            rows and columns correspond to the system's rows and columns
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_bin_concentration'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>bin_concentration</td><td>bin_address: (int, int), species_index=None, species_label=None</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the concentration at the requested bin of the specified chemical species
+
+        :param bin_address:     A pair of integers identifying the bin of interest
+        :param species_index:   The index order of the chemical species of interest
+        :param species_label:   [OPTIONAL] If provided, it over-rides the value for species_index
+        :return:                A concentration value at the indicated bin, for the requested species
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_describe_state'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>describe_state</td><td>cartesian=True</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        A minimalist view of all the chemical concentrations across the 2D system.
+        For each chemical species, show its name (or index, if name is missing),
+        followed by the matrix of its concentrations values
+
+        :param cartesian:   If True (default) a Cartesian grid coordinate is used, with y-bin numbers increasing up
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_lookup_species'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>lookup_species</td><td>species_index=None, species_name=None, copy=False</td><td>np.array</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the NumPy array of concentration values across ALL THE BINS
+        (from top to bottom, and then left to right),
+        for the single specified chemical species.
+        NOTE: what is being returned NOT a copy, unless specifically requested
+
+        :param species_index:   The index order of the chemical species of interest
+        :param species_name:    (OPTIONAL) If provided, it over-rides the value for species_index
+        :param copy:            If True, an independent numpy array will be returned: a *copy* rather than a view
+        :return:                A NumPy 2-D array of concentration values across the bins
+                                    (from top to bottom, and then left to right);
+                                    the size of the array is (n_bins_y x n_bins_x)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_bin_snapshot_array'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>bin_snapshot_array</td><td>bin_address: (int, int)</td><td>np.array</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Extract the concentrations of all the chemical species at the specified bin,
+        as a Numpy array in the index order of the species
+        EXAMPLE: np.array([10., 50.)]
+
+        :param bin_address:     A pair with the zero-based bin numbers of the desired cell, in the x- and y-coordinates
+        :return:                A Numpy array  of concentration values, in the index order of the species
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_selected_concentrations'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>selected_concentrations</td><td>bins, chem_labels=None</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Extract and return the concentration values of one or more (use None for all) chemicals,
+        in one or more bins.
+        The value is returned as a dictionary where the keys are bin addresses, and the values are dicts of
+        concentration values for the various chemicals (identified by their labels)
+            EXAMPLE:
+                    {   (0,0): {"A": 1.3, "B": 3.9},
+                        (3,5): {"A": 4.6, "B": 2.7}
+                    }
+
+        :param bins:    Bin address (pair of integers), or list of bin addresses. Use None to indicate all
+        :param chem_labels:  Chemical label, or list of labels. Use None to indicate all
+        :return:        A dict indexed by bin address
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>UPDATE SYSTEM</h2>
+
+<a name='BioSim2D_assert_valid_bin'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>assert_valid_bin</td><td>bin_address: (int,int)</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Raise an Exception if the given bin address isn't valid
+
+        :param bin_address: A pair of integers identifying a bin in the 2D system
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_set_bin_conc'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_bin_conc</td><td>bin_address: (int, int), chem_label :str, conc: float</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Assign the requested concentration value to the bin with the given address,
+        for the specified chemical species
+
+        :param bin_address: A pair with the zero-based bin numbers of the desired cell, in the x- and y-coordinates
+        :param chem_label:  String with the label to identify the chemical of interest
+        :param conc:        The desired concentration value to assign to the specified location
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_inject_conc_to_bin'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>inject_conc_to_bin</td><td>bin_address: (int, int), chem_index: int, delta_conc: float, zero_clip = False</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Add the requested concentration to the cell with the given address, for the specified chemical species
+
+        :param bin_address: A pair with the zero-based bin numbers of the desired cell, in the x- and y-coordinates
+        :param chem_index:  Zero-based index to identify a specific chemical species
+        :param delta_conc:  The concentration to add to the specified location
+        :param zero_clip:   If True, any requested increment causing a concentration dip below zero, will make the concentration zero;
+                                otherwise, an Exception will be raised
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_set_bin_conc_all_species'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_bin_conc_all_species</td><td>bin_address: (int, int), conc_list: [float]</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Assign the requested concentration values to the cell with the given index,
+        for all the chemical species in their index order
+
+        :param bin_address: A pair with the zero-based bin numbers of the desired cell, in the x- and y-coordinates
+        :param conc_list:   A list with the desired concentration values to assign to the specified location
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_set_species_conc'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_species_conc</td><td>conc_data: Union[list, tuple, np.ndarray], species_index=None, species_name=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        For the single specified chemical species, assign the requested list of concentration values to all the bins,
+        in row order first (top to bottom) and then in column order.
+
+        EXAMPLE:  set_species_conc([[1, 2, 3], [4, 5, 6]], species_index=0)
+                  will set the system state, for the specified chemical, to:
+                            [1, 2, 3]
+                            [4, 5, 6]
+
+        :param conc_data:       A list, tuple or Numpy array with the desired concentration values
+                                    to assign to all the bins.
+                                    The dimensions must match the system's dimensions.
+        :param species_index:   Zero-based index to identify a specific chemical species
+        :param species_name:    (OPTIONAL) If provided, it over-rides the value for species_index
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>UTILITIES</h2>
+
+<a name='BioSim2D_check_mass_conservation'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>check_mass_conservation</td><td>expected :float, chem_label=None, chem_index=None</td><td>bool</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Check whether the sum of all the concentrations of the specified chemical,
+        across all bins, adds up to the passed value
+
+        :param expected:
+        :param chem_label:  String with the label to identify the chemical of interest
+        :param chem_index:  Integer to identify the chemical of interest.  Cannot specify both chem_label and chem_index
+
+        :return:
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>HISTORY</h2>
+
+<a name='BioSim2D_enable_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>enable_history</td><td>bins=None, frequency=1, chem_labels=None, take_snapshot=False</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Request history capture, with the specified parameters.
+        If history was already enabled, this function can be used to alter its capture parameters.
+
+        :param bins:            Bin address (pair of integers), or list of bin addresses. Use None to indicate all
+        :param frequency:
+        :param chem_labels:     [OPTIONAL] List of chemicals to include in the history;
+                                    if None (default), include them all.
+        :param take_snapshot:   If True, a snapshot of the system's current configuration is added to the history
+
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_get_bin_history'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_bin_history</td><td>bin_address :(int,int)</td><td>pd.DataFrame</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Get the concentration history at the given bin(s) of all the chemicals
+        whose history was requested by a call of enable_history()
+
+        :param bin_address: A single bin address (a pair of integers)
+        :return:            A Pandas data frame
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_capture_snapshot'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>capture_snapshot</td><td>step_count=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Add to the system history (if enabled) a snapshot of (part of) the current data
+
+        :param step_count:
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>SIMULATIONS</h2>
+
+<a name='BioSim2D_diffuse'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>diffuse</td><td>total_duration=None, time_step=None, n_steps=None, h=1, algorithm="5_point"</td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Uniform-step diffusion, with 2 out of 3 criteria specified:
+            1) until reaching, or just exceeding, the desired time duration
+            2) using the given time step
+            3) carrying out the specified number of steps
+
+        :param total_duration:  The overall time advance (i.e. time_step * n_steps)
+        :param time_step:       The size of each time step
+        :param n_steps:         The desired number of steps
+        :param h:               Distance between consecutive bins in both the x- and y-directions
+                                    (For now, they must be equal)
+        :param algorithm:       (OPTIONAL) String with a name specifying the method to use to solve the diffusion equation.
+                                    Currently available options: "5_point"
+        :return:                A dictionary with data about the status of the operation
+                                    (for now, just the number of steps run; key: "steps")
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_diffuse_step'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>diffuse_step</td><td>time_step, h=1, algorithm="5_point"</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Diffuse all the species for the given time step, across all bins;
+        clear the delta_diffusion array, and then re-compute it from all the species.
+
+        IMPORTANT: the actual system concentrations are NOT changed.
+
+        :param time_step:   Time step over which to carry out the diffusion
+                            If too large - as determined by the method is_excessive() - an Exception will be raised
+        :param h:           Distance between consecutive bins in both the x- and y-directions
+                                (for now, they must be equal)
+        :param algorithm:   String with a name specifying the method to use to solve the diffusion equation.
+                                Currently available options: "5_point"
+        :return:            None (the array in the class variable "delta_diffusion" gets set)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_diffuse_step_single_species'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>diffuse_step_single_species</td><td>time_step: float, h: float, species_index=0, algorithm="5_point"</td><td>np.array</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Diffuse the specified single chemical species, for the given time step, across all bins,
+        and return a 2-D array of the changes in concentration ("Delta concentration")
+        for the given species across all bins.
+
+        IMPORTANT: the actual system concentrations are NOT changed.
+
+        We're assuming an isolated environment, with nothing diffusing thru the "walls"
+
+        EXPLANATION of the methodology:  https://life123.science/diffusion
+
+        :param time_step:       Delta time over which to carry out this single diffusion step;
+        :param species_index:   ID (in the form of an integer index) of the chemical species under consideration
+        :param h:               Distance between consecutive bins, ASSUMED the same in both directions
+        :param algorithm:       String with a name specifying the method to use to solve the diffusion equation.
+                                    Currently available options: "5_point"
+
+        :return:                A 2-D Numpy array with the CHANGE in concentration for the given species across all bins
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_convolution_5_point_stencil'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>convolution_5_point_stencil</td><td>increment_matrix, species_index, effective_diff</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Carry out a 2-D convolution operation on increment_matrix,
+        with a tile of size 3 that implements a 5-point stencil
+
+        :param increment_matrix:A Numpy matrix of the correct size
+        :param species_index:   Integer to identify the chemical of interest
+        :param effective_diff:
+        :return:                None (increment_matrix gets modified)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_react'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>react</td><td>total_duration=None, time_step=None, n_steps=None</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Update the system concentrations as a result of all the reactions in all bins.
+        CAUTION : NO diffusion is taken into account.
+
+        The duration and granularity of the reactions is specified with 2 out of the 3 parameters:
+            total_duration, time_step, n_steps
+
+        For each bin, process all the reactions in it - based on
+        the INITIAL concentrations (prior to this reaction step),
+        which are used as the basis for all the reactions.
+
+        :param total_duration:  The overall time advance (i.e. time_step * n_steps)
+        :param time_step:       The size of each time step
+        :param n_steps:         The desired number of steps
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_reaction_step'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>reaction_step</td><td>delta_time: float</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Compute and store the incremental concentration changes in all bins,
+        from all reactions,
+        for a single time step of duration delta_time.
+
+        The incremental concentration changes are stored in the class variable
+        "delta_reactions", which contains a Numpy array that gets cleared and set.
+
+        IMPORTANT: the actual system concentrations are NOT changed.
+
+        For each bin, process all the reactions in it - based on
+        the INITIAL concentrations (prior to this reaction step),
+        which are used as the basis for all the reactions.
+
+        :param delta_time:  The time duration of the reaction step - assumed to be small enough that the
+                            concentration won't vary significantly during this span
+        :return:            None (note: the class variable "delta_reactions" gets updated)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_react_diffuse'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>react_diffuse</td><td>total_duration=None, time_step=None, n_steps=None, h = 1</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        It expects 2 out of the following 3 arguments:  total_duration, time_step, n_steps
+        Perform a series of reaction and diffusion constant time steps.
+
+        :param total_duration:  The overall time advance (i.e. time_step * n_steps)
+        :param time_step:       The size of each constant time step
+        :param n_steps:         The desired number of constant steps
+        :param h:               Distance between consecutive bins in both the x- and y-directions
+                                    (for now, they must be equal)
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>VISUALIZATION</h2>
+
+<a name='BioSim2D_heatmap_single_chem_greyscale'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>heatmap_single_chem_greyscale</td><td>chem_label :str, title_prefix = "",
+                                      width=None, height=550, cartesian=True</td><td>pgo.Figure</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Create and return a greyscale heatmap (a Plotly Figure object) of the 2D concentrations
+        of the specified single chemical, using the current system data.
+
+        :param chem_label:  Label to identify the chemical of interest
+        :param title_prefix:[OPTIONAL] A string to prefix to the auto-generated Heatmap title
+        :param width:       [OPTIONAL] If not specified, all the available space width is used
+        :param height:      [OPTIONAL] Height of the heatmap graphics
+        :param cartesian:   If True (default) a Cartesian grid coordinate is used, with y-bin numbers increasing up
+        :return:            A Plotly "Figure" object
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_heatmap_single_chem'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>heatmap_single_chem</td><td>chem_label :str, title_prefix = "", width=None, height=550,
+                            color=None, cartesian=True</td><td>pgo.Figure</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Create and return a heatmap (a Plotly Figure object) of the 2D concentration
+        of the specified single chemical, using the current system data.
+        A gradient of the specified color is used (grayscale if not color specified.)
+
+        Note: if requesting a greyscale, this function is almost identical to heatmap_single_chem_greyscale(),
+              but shows a little more info when the mouse hovers over the heatmap bins
+
+        :param chem_label:  Label to identify the chemical of interest
+        :param title_prefix:[OPTIONAL] A string to prefix to the auto-generated Heatmap title
+        :param height:      [OPTIONAL] Height of the heatmap graphics
+        :param width:       [OPTIONAL] If not specified, all the available space width is used
+        :param color:       [OPTIONAL] The standard (CSS) name of the color to use for the gradient;
+                                if not specified, a grayscale is used
+        :param cartesian:   If True (default) a Cartesian grid coordinate is used, with y-bin numbers increasing up
+        :return:            A Plotly "Figure" object
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_system_heatmaps'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>system_heatmaps</td><td>chem_labels=None, title_prefix = "", height=None, colors=None, cartesian=True</td><td>pgo.Figure</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Prepare and return a Plotly Figure object containing a grid of heatmaps (up to a max of 12)
+        Each heatmap contains the 2D concentrations of one of the chemicals of interest.
+
+        :param chem_labels: [OPTIONAL] List of Labels to identify the chemicals of interest;
+                                if not specified, it means ALL chemicals.
+                                The max number of heatmaps that can be shown together is 12
+        :param title_prefix:[OPTIONAL] A string to prefix to the auto-generated title for the grid of heatmaps
+        :param height:      [OPTIONAL] Height of the overall grid of heatmaps
+        :param colors:      [OPTIONAL] List of CSS color names for each of the heatmaps.
+                                If provided, its length must match that of the data;
+                                if None, then use the registered colors (if specified),
+                                or the hardwired defaults as a last resort
+        :param cartesian:   If True (default) a Cartesian grid coordinate is used, with y-bin numbers increasing up
+        :return:            A Plotly "Figure" object
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='BioSim2D_plot_history_single_bin'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>plot_history_single_bin</td><td>bin_address :(int,int), colors=None, title=None, smoothed=False</td><td>pgo.Figure</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Using plotly, draw the plots of chemical concentration values over time at the specified bin,
+        based on historical data that was saved when running simulations.
+        The plotting will involve the chemicals for which history-keeping was requested for this given bin.
+
+        Note: if this plot is to be later combined with others, use PlotlyHelper.combine_plots()
+              EXAMPLE:
+                    from life123 import PlotlyHelper
+                    p1 = plot_history(various args, show=False)
+                    p2 = plot_history(various args, show=False)
+                    PlotlyHelper.combine_plots([p1, p2], other optional args)
+
+        :param bin_address: A single bin address (a pair of integers)
+        :param colors:      [OPTIONAL] List of CSS color names for each of the heatmaps.
+                                If provided, its length must match that of the data;
+                                    if None, then use the registered colors (if specified),
+                                    or the hardwired defaults as a last resort
+        :param title:       [OPTIONAL] Label for the top of the plot.  If not passed, a default is used
+        :param smoothed:    [OPTIONAL] If True, a spline is used to smooth the lines;
+                                otherwise (default), line segments are used
+        :return:            A plotly "Figure" object; an Exception is raised if no historical data is found
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><br><hr><a name='System2D'></a>
+<h1 class='class-name'>Class System2D</h1>
+<pre>
+    The foundational structure of 2D systems,
+    including bins, system state (concentrations and system time),
+    and the underlying "ChemData" object.
+
+    This base class does NOT know about membranes or reactions;
+    nor does it handle any simulation.
+    End users will typically instantiate the derived class BioSim2D
+    </pre>
+
+
+<a name='System2D___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>x_bins :int, y_bins :int, chem_data</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        :param x_bins:      The bin size in the x-coordinates.  Notice that this is the number of COLUMNS in the data matrix
+        :param y_bins:      The bin size in the y-coordinates.  Notice that this is the number of ROWS in the data matrix
+        :param chem_data:   Object of class "ChemData"
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='System2D___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>x_bins :int, y_bins :int</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        :param x_bins:          The bin size in the x-coordinates.  Notice that this is the number of COLUMNS in the data matrix
+        :param y_bins:          The bin size in the y-coordinates.  Notice that this is the number of ROWS in the data matrix
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='System2D_uses_membranes'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>uses_membranes</td><td></td><td>bool</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return True if membranes are part of the system
+
+        :return:    True if any membrane was created in the system; False otherwise
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='System2D_delete_membranes'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>delete_membranes</td><td></td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Get rid of all the membranes
+
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='System2D_add_membrane'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>add_membrane</td><td>vertex_list :[(int, int)]</td><td>int</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Perform a lof of validations against of list of the coordinates of the vertices of a closed polygon that
+        represents the boundary of a membrane; all edges must be aligned with the axes and not intersect, overlap,
+        or touch in any manner (except of the common endpoint of adjacent vertices).
+
+        If the data structure is valid, then add to the system a membrane defined by it
+
+        :param vertex_list: List of (x,y) integer coordinates, in order
+                                EXAMPLE: [(7,5), (10,5), (10,8), (14,8), (14,10), (7,10)]
+        :return:            The integer ID assigned to the newly-added membrane
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='System2D_set_permeability'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>set_permeability</td><td>permeability :dict</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Set the permeability of all membranes for various chemicals.
+        For now, permeability is the same for all membranes,
+        i.e. a function of only the chemicals.
+
+        :param permeability:    Dictionary mapping chemical labels
+                                    to the membranes' permeability to them (in passive transport)
+        :return:                None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='System2D_change_permeability'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>change_permeability</td><td>chem_label :str, permeability :float</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Use the specified value to set the permeability of all the membranes
+        to given chemical
+
+        :param chem_label:  A string to identify the chemical of interest
+        :param permeability:The permeability of all membranes to that chemical
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+</div>  <!-- scroll-canvas -->
+
+</body>
+</html>

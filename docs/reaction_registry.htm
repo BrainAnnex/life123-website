@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life123 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../common.css">
+    <link rel="stylesheet" type="text/css" href="docs.css">
+</head>
+
+<body>
+
+<div class='navmenu-header'>
+    <span style='font-weight:bold'><a href='/guide' title='Life123 home'>Life123 Guide</a></span>
+    <a style='margin-left:100px' href='#'>^TOP</a> 
+</div>
+
+
+
+<div class="scroll-canvas">
+
+
+
+<h1>ReactionRegistry &ndash; Reference Guide</h1>
+
+<p>
+<i>This guide is for versions 1.0.0<b>rc.8+</b> (Release Candidate)</i>
+</p>
+
+
+
+<p style="margin-top:30px; font-size:22px">
+<a href="https://github.com/BrainAnnex/life123/blob/main/life123/reactions.py" target="_blank">Source code</a>
+</p>
+
+
+
+
+<div class='sidebar-left'>
+
+    <br><a href='#ReactionRegistry' style='font-weight:bold; font-size:18px'>Class ReactionRegistry</a><br>
+    <a href='#ReactionRegistry___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#ReactionRegistry_number_of_reactions' style='margin-left:40px'>number_of_reactions</a><br>
+    <a href='#ReactionRegistry_get_all_reactions' style='margin-left:40px'>get_all_reactions</a><br>
+    <a href='#ReactionRegistry_active_reaction_indices' style='margin-left:40px'>active_reaction_indices</a><br>
+    <a href='#ReactionRegistry_assert_valid_rxn_index' style='margin-left:40px'>assert_valid_rxn_index</a><br>
+    <a href='#ReactionRegistry_get_species_data' style='margin-left:40px'>get_species_data</a><br>
+    <a href='#ReactionRegistry_get_reaction' style='margin-left:40px'>get_reaction</a><br>
+    <a href='#ReactionRegistry_get_reactants' style='margin-left:40px'>get_reactants</a><br>
+    <a href='#ReactionRegistry_get_reactants_formula' style='margin-left:40px'>get_reactants_formula</a><br>
+    <a href='#ReactionRegistry_get_products' style='margin-left:40px'>get_products</a><br>
+    <a href='#ReactionRegistry_get_products_formula' style='margin-left:40px'>get_products_formula</a><br>
+    <a href='#ReactionRegistry_get_forward_rate' style='margin-left:40px'>get_forward_rate</a><br>
+    <a href='#ReactionRegistry_get_reverse_rate' style='margin-left:40px'>get_reverse_rate</a><br>
+    <a href='#ReactionRegistry_get_chemicals_in_reaction' style='margin-left:40px'>get_chemicals_in_reaction</a><br>
+    <a href='#ReactionRegistry_get_chemicals_indexes_in_reaction' style='margin-left:40px'>get_chemicals_indexes_in_reaction</a><br>
+    <a href='#ReactionRegistry_get_reactions_participating_in' style='margin-left:40px'>get_reactions_participating_in</a><br>
+    <a href='#ReactionRegistry_add_elementary_reaction' style='margin-left:40px'>add_elementary_reaction</a><br>
+    <a href='#ReactionRegistry_add_reaction' style='margin-left:40px'>add_reaction</a><br>
+    <a href='#ReactionRegistry_register_reaction' style='margin-left:40px'>register_reaction</a><br>
+    <a href='#ReactionRegistry_clear_reactions_data' style='margin-left:40px'>clear_reactions_data</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>DESCRIBE REACTIONS:</span><br>
+    <a href='#ReactionRegistry_describe_reactions' style='margin-left:40px'>describe_reactions</a><br>
+    <a href='#ReactionRegistry_multiple_reactions_describe' style='margin-left:40px'>multiple_reactions_describe</a><br>
+    <a href='#ReactionRegistry_single_reaction_describe' style='margin-left:40px'>single_reaction_describe</a><br>
+    <a href='#ReactionRegistry_labels_of_active_chemicals' style='margin-left:40px'>labels_of_active_chemicals</a><br>
+    <a href='#ReactionRegistry_number_of_active_chemicals' style='margin-left:40px'>number_of_active_chemicals</a><br>
+    <a href='#ReactionRegistry_indexes_of_active_chemicals' style='margin-left:40px'>indexes_of_active_chemicals</a><br>
+
+    <span style='margin-left:15px; font-weight:bold'>NETWORK DIAGRAMS:</span><br>
+    <a href='#ReactionRegistry_prepare_graph_network' style='margin-left:40px'>prepare_graph_network</a><br>
+    <a href='#ReactionRegistry_plot_reaction_network' style='margin-left:40px'>plot_reaction_network</a><br>
+
+<br>
+</div>    <!-- sidebar-left -->
+
+
+
+
+<a name='ReactionRegistry'></a>
+<h1 class='class-name'>Class ReactionRegistry</h1>
+<pre>
+    Manage a list of reactions, and the reaction-specific objects (defined in reactions.py file),
+    such as ReactionUnimolecular, ReactionSynthesis, ReactionDecomposition, ReactionGeneric, ReactionEnzyme, etc.
+
+    Instances of this class are typically used by UniformCompartment objects.
+    A ReactionRegistry object may be shared by multiple UniformCompartment objects IF the latter
+    all make use of ALL the registered reactions  (i.e. no "pick and choose" some of the reactions.)
+    </pre>
+
+
+<a name='ReactionRegistry___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>species_data=None</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        :param species_data:    [OPTIONAL] Object of type "SpeciesRegistry"; if not passed, it will get instantiated automatically -
+                                    and then it can be obtained by means of the method get_chem_data()
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_number_of_reactions'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>number_of_reactions</td><td>include_inactive=False</td><td>int</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the number of registered chemical reactions
+
+        :param include_inactive:    If True, disabled reactions are also included
+        :return:                    The number of registered chemical reactions
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_get_all_reactions'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_all_reactions</td><td></td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the list of all the reactions that have been registered
+
+        :return:    A list of various types of reaction objects,
+                        such as ReactionUnimolecular, ReactionSynthesis, etc.
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_active_reaction_indices'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>active_reaction_indices</td><td></td><td>[int]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of the reaction index numbers of all the active reactions
+
+        :return:    A list of integers, to identify the active reactions by their indices
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_assert_valid_rxn_index'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>assert_valid_rxn_index</td><td>index :int</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Raise an Exception if the specified reaction index isn't valid
+
+        :param index:   An integer that indexes the reaction of interest (numbering starts at 0)
+        :return:        None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_get_species_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_species_data</td><td></td><td>SpeciesRegistry</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the "SpeciesRegistry" object being used
+
+        :return:    Object of type "SpeciesRegistry"
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_get_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_reaction</td><td>i :int</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the data structure of the i-th reaction,
+        in the order in which reactions were added (numbering starts at 0)
+
+        :param i:   An integer that indexes the reaction of interest (numbering starts at 0)
+        :return:    An object of one of the various individual reaction classes,
+                    such as "ReactionGeneric" and "ReactionEnz"
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_get_reactants'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_reactants</td><td>i :int</td><td>[(int, str)]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of pairs with details of the reactants of the i-th reaction.
+        Each pair represents a "complex" of the reaction reactants
+
+        :param i:   The index (0-based) to identify the reaction of interest
+        :return:    A list of pairs of the form (stoichiometry, chem labels)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_get_reactants_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_reactants_formula</td><td>i :int</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with a user-friendly form of the left (reactants) side of the reaction formula
+
+        :param i:   The index (0-based) to identify the reaction of interest
+        :return:    A string with a user-friendly form of the left (reactants) side of the chemical reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_get_products'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_products</td><td>i :int</td><td>[(int, str)]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of pairs with details of the products of the i-th reaction.
+        Each pair represents a "complex" of the reaction products
+
+        :param i:   The index (0-based) to identify the reaction of interest
+        :return:    A list of pairs of the form (stoichiometry, species label)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_get_products_formula'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_products_formula</td><td>i :int</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a string with a user-friendly form of the right (products) side of the reaction formula
+
+        :param i:   The index (0-based) to identify the reaction of interest
+        :return:    A string with a user-friendly form of the right (products) side of the chemical reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_get_forward_rate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_forward_rate</td><td>i :int</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the value of the forward rate constant of the i-th reaction
+
+        :param i:   The integer index (0-based) to identify the reaction of interest
+        :return:    The value of the forward rate constant for the above reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_get_reverse_rate'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_reverse_rate</td><td>i :int</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the value of the reverse (back) rate constant of the i-th reaction
+
+        :param i:   The integer index (0-based) to identify the reaction of interest
+        :return:    The value of the reverse (back) rate constant for the above reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_get_chemicals_in_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_chemicals_in_reaction</td><td>rxn_index :int</td><td>{int}</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a SET of indices (being a set, they're NOT in any particular order)
+        of all the chemicals participating in the i-th reaction
+
+        :param rxn_index:   An integer with the (zero-based) index to identify the reaction of interest
+        :return:            A SET of indices of the chemicals involved in the above reaction
+                                Note: being a set, it's NOT in any particular order
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_get_chemicals_indexes_in_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_chemicals_indexes_in_reaction</td><td>rxn_index :int</td><td>[int]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a sorted list of the indexes
+        of all the chemicals participating in the i-th reaction
+
+        :param rxn_index:   An integer with the (zero-based) index to identify the reaction of interest
+        :return:            A sorted list of indices of the chemicals involved in the above reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_get_reactions_participating_in'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_reactions_participating_in</td><td>chem_label :str, side :str</td><td>list</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of all the reactions that the given chemical species
+        is involved in
+
+        :param chem_label:  To identify a particular chemical
+        :param side:        Either "reagent" or "product"
+        :return:            List of various types of "Reaction" objects
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_add_elementary_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>add_elementary_reaction</td><td>reactants :str|list, products :str|list,
+                                reaction_type=None, temp=None,
+                                **kwargs</td><td>int</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Create and register a new SINGLE elementary chemical reaction,
+        optionally including its kinetic and/or thermodynamic data.
+        All the involved chemicals can be either previously registered, or not.
+
+        :param reactants:       A string or pair of strings; for reactions such as 2 A -> P, pass ["A", "A"]
+        :param products:        A string or pair of strings; for reactions such as A -> 2 P, pass ["P", "P"]
+        :param reaction_type:   A string with one of the following values:
+                                    "ReactionUnimolecular", "ReactionSynthesis", "ReactionDecomposition"
+
+        :param temp:            [OPTIONAL] Temperature in Kelvins
+        :param kwargs:          [OPTIONAL] Other named arguments to pass to instantiate the various reaction
+                                objects, such as `ReactionSynthesis`.
+                                For list, see documentation of the classes in reactions.py
+
+        :return:                Integer index of the newly-added reaction
+                                    (in the list self.reaction_list, stored as object variable)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_add_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>add_reaction</td><td>reactants :str|list, products :str|list,
+                     kF=None, kR=None,
+                     enzyme=None, k1_F=None, k1_R=None, k2_F=None,
+                     temp=None,
+                     **kwargs</td><td>int</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Create and register a new SINGLE chemical reaction,
+        optionally including its kinetic and/or thermodynamic data.
+        All the involved chemicals can be either previously registered, or not.
+
+        NOTE: in the reactants and products, if the stoichiometry coefficients aren't specified,
+              they're assumed to be 1.
+
+              The full structure of each term in the list of reactants and of products
+              is the pair:  (stoichiometry coefficient, chemical label)
+
+              EXAMPLES of formats to use for each term in the lists of the reactants and of the products:
+                "F"         is taken to mean (1, "F") - default stoichiometry
+                (2, "F")    is taken to mean (2, "F") - stoichiometry coefficient specified
+
+              It's equally acceptable to use LISTS in lieu of tuples for the pairs
+
+        :param reactants:       A string or list of pairs (stoichiometry, species name),
+                                    or simplified terms in various formats; for details, see above
+        :param products:        A string or list of pairs (stoichiometry, species name),
+                                    or simplified terms in various formats; for details, see above
+
+        :param temp:            [OPTIONAL] Temperature in Kelvins
+        :param kwargs:          [OPTIONAL] Other named arguments to pass to instantiate the various reaction
+                                objects, such as `ReactionSynthesis`.
+                                For list, see documentation of the classes in reactions.py
+
+        :return:                Integer index of the newly-added reaction
+                                    (in the list self.reaction_list, stored as object variable)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_register_reaction'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>register_reaction</td><td>rxn, temp=None</td><td>int</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Register a SINGLE chemical reaction from its reaction-specific object,
+        and set all its kinetic and/or thermodynamic data from the available information,
+        including the value of the temperature (stored in object variable.)
+
+        All the involved chemicals can be either previously registered, or not;
+        if not, they will get automatically registered.
+
+        :param rxn: Object of one of the specific Reaction classes, such as
+                        ReactionUnimolecular, ReactionSynthesis, ReactionDecomposition,
+                        ReactionEnz, ReactionGeneric
+        :param temp:Temperature in degree Kelvin
+
+        :return:    Integer index of the newly-added reaction
+                        (in the list self.reaction_list, stored as object variable)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_clear_reactions_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>clear_reactions_data</td><td></td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Get rid of all the reactions; start again with "an empty slate" (but still with reference
+        to the same data object about the chemicals and their properties)
+
+        :return:    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+<br><h2 class='section-header'>DESCRIBE REACTIONS</h2>
+
+<a name='ReactionRegistry_describe_reactions'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>describe_reactions</td><td>concise=False</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Print out a user-friendly plain-text form of ALL the reactions.
+        If wanting to describe just 1 reaction, use single_reaction_describe()
+
+        EXAMPLE (not concise):
+            Number of reactions: 2
+            (0) CH4 + 2 O2 <-> CO2 + 2 H2O  (kF = 3.0 / kR = 2.0 / Delta_G = -1,005.13 / K = 1.5) | 1st order in all reactants & products
+            (1) A + B <-> C  (kF = 5.0 / kR = 1.0 / Delta_G =  / K = 5.0) | 1st order in all reactants & products
+            Chemicals involved in the above reactions: {'CH4', 'O2', 'H2O', 'A', 'B', 'C'}
+
+        :param concise:     If True, less detail is shown
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_multiple_reactions_describe'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>multiple_reactions_describe</td><td>rxn_list=None, concise=False</td><td>[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        The counterpart of single_reaction_describe() for many reactions.
+        Return a list of strings, each string being a (concise or not) user-friendly plain-text form of
+        each of the reactions
+
+        :param rxn_list:    Either a list of integers, to identify the reactions of interest,
+                                or None, meaning ALL reactions
+        :param concise:     If True, less detail is shown
+        :return:            A list of strings; each string is the description of one of the reactions
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_single_reaction_describe'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>single_reaction_describe</td><td>rxn_index: int, concise=False</td><td>str</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return as a string, a user-friendly plain-text form of the given reaction
+        EXAMPLE (concise):      "CH4 + 2 O2 <-> CO2 + 2 H2O"
+        EXAMPLE (not concise):  "CH4 + 2 O2 <-> CO2 + 2 H2O  (kF = 3.0 / kR = 2.0 / Delta_G = -1,005.13 / K = 1.5) | 1st order in all reactants & products"
+
+        :param rxn_index:   Integer to identify the reaction of interest
+        :param concise:     If True, less detail is shown
+        :return:            A string with a description of the specified reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_labels_of_active_chemicals'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>labels_of_active_chemicals</td><td>sort_by_index=False</td><td>[str]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return a list of the labels of all the chemicals
+        involved in ANY of the registered reactions,
+        but NOT counting chemicals that always appear
+        in a catalytic role in all the reactions they participate in
+        (if a chemical participates in a non-catalytic role in ANY reaction, it'll appear here)
+
+        The list is not in any particular order, unless sort_by_index is True
+
+        :param sort_by_index:   If True, the list is sorted by the index (order of registration)
+                                    of the chemicals in it
+        :return:                A set of chemical labels
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_number_of_active_chemicals'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>number_of_active_chemicals</td><td></td><td>int</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the number of all the chemicals
+        involved in ANY of the registered reactions,
+        but NOT counting chemicals that always appear
+        in a catalytic role in all the reactions they participate in
+        (if a chemical participates in a non-catalytic role in ANY reaction, it'll appear here)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_indexes_of_active_chemicals'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>indexes_of_active_chemicals</td><td></td><td>[int]</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Return the ordered list (numerically sorted) of the INDEX numbers of all the chemicals
+        involved in ANY of the registered reactions,
+        but NOT counting chemicals that always appear in a catalytic role in all the reactions they
+        participate in
+        (if a chemical participates in a non-catalytic role in ANY reaction, it'll appear here.)
+
+        EXAMPLE: [2, 7, 8]  if only those 3 chemicals (with indexes of, respectively, 2, 7 and 8)
+                            are actively involved in ANY of the registered reactions
+
+        CAUTION: the concept of "active chemical" might change in future versions, where only SOME of
+                 the reactions are simulated
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<br><h2 class='section-header'>NETWORK DIAGRAMS</h2>
+
+<a name='ReactionRegistry_prepare_graph_network'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>prepare_graph_network</td><td></td><td>dict</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Prepare and return a data structure with chemical-reaction data in a network format,
+        ready to be passed to the front end, for network-diagram visualization with the Cytoscape.js library
+        (in the graph module "vue_cytoscape")
+
+        A "bipartite" graph ("Petri net") representation is used for reaction, where the reaction itself - as well as the reactants
+        and products - are all turned into graph vertices.
+
+        4 parts are generated, and assembled together as a dictionary with 4 keys: 'nodes', 'edges', 'color_mapping', 'caption_mapping'
+
+        EXAMPLE of the 'nodes' structure part of the returned object for an  A <-> B reaction:
+           [{'id': 'C-0', 'labels': ['Chemical'], 'name': 'A', 'diff_rate': None},
+            {'id': 'C-1', 'labels': ['Chemical'], 'name': 'B', 'diff_rate': None},
+
+            {'id': 'R-0', 'labels': ['Reaction'], 'name': 'RXN', 'kF': 3.0, 'kR': 2.0, 'K': 1.5, 'Delta_G': -1005.13}
+           ]
+
+        EXAMPLE of the 'edges' structure part of the returned object for that same  A <-> B reaction:
+           [
+            {'id': 'edge-1', 'name': 'produces', 'source': 'R-0', 'target': 'C-1', 'stoich': 1, 'rxn_order': 1},
+            {'id': 'edge-2', 'name': 'reacts',   'source': 'C-0', 'target': 'R-0', 'stoich': 1, 'rxn_order': 1}
+           ]
+
+        EXAMPLE of `color_mapping`:     {'Chemical': '#8DCC92', 'Reaction': '#D9C8AD'},
+        EXAMPLE of `caption_mapping`:   {'Chemical': 'name', 'Reaction': 'name'}}
+
+        :return:    A dictionary with 4 keys: 'nodes', 'edges', 'color_mapping', 'caption_mapping'
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='ReactionRegistry_plot_reaction_network'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>plot_reaction_network</td><td>log_file :str, graphic_component="vue_cytoscape_5"</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Send a plot of the network of reactions to the HTML log file,
+        also including a brief summary of all the reactions.
+
+        :param log_file:            The name of the file into which to place the HTML code
+                                        to create the interactive network plot.
+                                        The suffix ".htm" will be added if it doesn't end with ".htm" or ".html"
+                                        If the file already exists, it will get overwritten.
+                                        (Note: this file will automatically include an internal reference to the JavaScript
+                                        file specified in `graphic_component`)
+        :param graphic_component:   The name of a Vue component that accepts a "graph_data" argument,
+                                        an object with the following keys
+                                        'nodes', 'edges', 'color_mapping' and 'caption_mapping
+                                        For more details, see prepare_graph_network()
+
+        :return:                    None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+
+
+</div>  <!-- scroll-canvas -->
+
+</body>
+</html>

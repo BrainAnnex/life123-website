@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life123 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../common.css">
+    <link rel="stylesheet" type="text/css" href="docs.css">
+</head>
+
+<body>
+
+<div class='navmenu-header'>
+    <span style='font-weight:bold'><a href='/guide' title='Life123 home'>Life123 Guide</a></span>
+    <a style='margin-left:100px' href='#'>^TOP</a> 
+</div>
+
+
+
+<div class="scroll-canvas">
+
+
+
+<h1>RandomReactionNetwork &ndash; Reference Guide</h1>
+
+
+<p>
+<i>This guide is for versions 1.0.0<b>rc.8+</b> (Release Candidate)</i>
+</p>
+
+
+<p style="margin-top:30px; font-size:24px">
+<a href="https://github.com/BrainAnnex/life123/blob/main/life123/random_reactions.py" target="_blank">Source code</a>
+</p>
+
+
+<!--
+    Replacements:
+    Δ           &Delta;
+    &sigma;     &sigma;
+    ≈     &asymp;
+    ‡   &Dagger;
+    ø   &oslash;
+    α   &alpha;
+    β   &beta;
+    ϵ   &epsilon;
+    ·   &middot;   
+  -->
+
+
+
+<div class='sidebar-left'>
+
+    <br><a href='#RandomReactionNetwork' style='font-weight:bold; font-size:18px'>Class RandomReactionNetwork</a><br>
+    <a href='#RandomReactionNetwork___init__' style='margin-left:40px'>__init__</a><br>
+    <a href='#RandomReactionNetwork_setup_random_reactions' style='margin-left:40px'>setup_random_reactions</a><br>
+    <a href='#RandomReactionNetwork_get_reaction_data' style='margin-left:40px'>get_reaction_data</a><br>
+    <a href='#RandomReactionNetwork_random_species_enthalpy' style='margin-left:40px'>random_species_enthalpy</a><br>
+    <a href='#RandomReactionNetwork_get_species_enthalpy' style='margin-left:40px'>get_species_enthalpy</a><br>
+    <a href='#RandomReactionNetwork_random_reaction_enthalpy' style='margin-left:40px'>random_reaction_enthalpy</a><br>
+    <a href='#RandomReactionNetwork_random_reaction_entropy' style='margin-left:40px'>random_reaction_entropy</a><br>
+    <a href='#RandomReactionNetwork_forward_activation_gibbs_energy_normal' style='margin-left:40px'>forward_activation_gibbs_energy_normal</a><br>
+    <a href='#RandomReactionNetwork_forward_activation_gibbs_energy_BEP' style='margin-left:40px'>forward_activation_gibbs_energy_BEP</a><br>
+    <a href='#RandomReactionNetwork_rate_constant_from_activation_gibbs_energy' style='margin-left:40px'>rate_constant_from_activation_gibbs_energy</a><br>
+
+<br>
+</div>    <!-- sidebar-left -->
+
+
+
+
+<a name='RandomReactionNetwork'></a>
+<h1 class='class-name'>Class RandomReactionNetwork</h1>
+<pre>
+    Generate and manage random networks of reactions that are thermodynamically possible,
+    and biologically plausible
+    </pre>
+
+
+<a name='RandomReactionNetwork___init__'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>__init__</td><td>n_species :int, n_rxns :int, relative_rxn_prob=None, seed=None,
+                temp=298.15, thermodynamic_ruggedness = 2.0, verbose=False</td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        :param n_species:           Integer >=3, with the desired number of chemicals species
+        :param n_rxns:              Number of desired reactions (ok to use 0 for testing)
+        :param relative_rxn_prob:   [OPTIONAL] A 3-element list with the relative probability
+                                        of each of the 3 reaction choices that are currently available:
+                                        [ReactionUnimolecular, ReactionSynthesis, ReactionDecomposition]
+                                        Probabilities must add up to 1;
+                                        if not specified, a uniform distribution is used.
+                                        EXAMPLE:  [0.2, 0.5, 0.3]
+        :param seed:                [OPTIONAL] A (large) integer, to guarantee consistent random runs
+        :param temp:                [OPTIONAL] Temperature in Kelvins.  By default, 298.15 K
+        :param thermodynamic_ruggedness: [OPTIONAL] It affects the magnitudes of the random reactions delta Gibbs energy values,
+                                            by means of picking the standard deviation of the normal distribution
+                                            used to generate the random values for the SPECIES enthalpy.
+                                            Very rough guidelines:
+                                                ruggedness  sigma(H)           behavior
+                                                    0.5	      10	        metabolism-like
+                                                    1	      20	        moderate
+                                                    1.5	      30	        broad chemistry
+                                                    2	      40	        rugged chemistry
+                                            A value of 40.4145 for sigma has the effect of
+                                            making the derived SD for the REACTION delta_H value to be sqrt(3) * sigma = 70 kJ/mol
+                                            For more details, see random_species_enthalpy()
+
+        :param verbose:             [OPTIONAL] Some extra printout if True
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='RandomReactionNetwork_setup_random_reactions'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>setup_random_reactions</td><td>rxn_types :list[str], verbose=False</td><td>None</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Create a network of randon reactions
+
+        :param rxn_types:   List of names of reaction classes.
+                                EXAMPLE: ["ReactionSynthesis", "ReactionDecomposition", "ReactionDecomposition"]
+        :param verbose:
+        :return:            None
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='RandomReactionNetwork_get_reaction_data'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_reaction_data</td><td></td><td></td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Extract and return all the reactions
+
+        :return:    Object of type "ReactionRegistry"
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='RandomReactionNetwork_random_species_enthalpy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>random_species_enthalpy</td><td>sigma=None, n=None</td><td>np.ndarray | float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Generate a random "standard enthalpy" value to assign to each of our chemical species.
+        Essentially, a species standard enthalpy is a generalized, randomized version
+        of enthalpy of formation, for the n chemical species.
+
+        The values are generated from a normal distribution all centered at zero,
+        and with the given value for the standard deviation sigma.
+
+        EXAMPLE: a value of 40.4145 for sigma has the effect of making the derived SD
+        of the sum of 3 random values to be about
+        sqrt(3) * sigma = 70 kJ/mol
+        For example, the sum of 3 random values comes up in determining
+        the reaction enthalpy changes in reactions such as  A + B <-> C ,
+        as computed by random_reaction_enthalpy()
+        [But in the case of reactions such as 2 A <-> C, the reaction enthalpy change
+        would be sqrt(2**2 + 1) * sigma = sqrt(5) * sigma = 90.4 kJ/mol]
+
+        :param sigma:   [OPTIONAL] The standard deviation of the (zero-centered)
+                            normal distribution used to generate all the values.
+                            Default: 40.4145 kJ/mol
+        :param n:       [OPTIONAL] The number of desired values.
+                            If None (default) a single value is generated
+        :return:        If n isn't None, return a Numpy Array with n numbers;
+                            otherwise, return a single float.
+                            All values are kJ/mol
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='RandomReactionNetwork_get_species_enthalpy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>get_species_enthalpy</td><td>label :str</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Look up the standard enthalpy value to assign to the given chemical;
+        if not found, assign and store a new random one
+
+        :param label:   To identify a chemical species
+        :return:        A standard enthalpy value already assigned, or just assigned,
+                            to the given chemical
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='RandomReactionNetwork_random_reaction_enthalpy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>random_reaction_enthalpy</td><td>reactants :[str], products :[str]</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Attempt to provide a plausible regime for non-enzymatic small-molecule aqueous reactions,
+        and thermodynamically consistent with all the previous random reactions added so far.
+
+        It aims to randomly generate reaction &Delta;H values that are normally-distributed, with a mean of zero,
+        and a standard deviation of roughly 70-90 kJ/mol
+
+        With &sigma; &asymp; 70 kJ/mol for &Delta;H:
+            ~68% of reactions fall within ±70 kJ/mol    (one standard deviation from the mean)
+            ~95% within ±140 kJ/mol                     (2 standard deviations from the mean)
+
+        That is the plausible range for non-enzymatic small-molecule chemistry.
+
+        So, statistically:
+            - You'll get many moderate reactions
+            - Some strongly exothermic/endothermic ones
+
+        For a given elementary reaction, specified by its reactants and products,
+        compute the Sum_i[v_i * H0_i] ,
+        where i ranges over all the species in the reaction,
+        H0_i is the standard enthalpy of that species,
+        and v_i is the stoichiometric coefficient (negative for reactants,
+        and positive for products)
+
+        :param reactants:   A list of the labels of the reactants
+        :param products:    A list of the labels of the reaction products
+        :return:            A random value for the change in enthalpy of the given reaction, in kJ/mol,
+                                normally-distributed with mean 0 and sigma &asymp; 70 kJ/mol,
+                                thermodynamically consistent with all the previous random reactions added so far
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='RandomReactionNetwork_random_reaction_entropy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>random_reaction_entropy</td><td>reaction_type :str</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Attempt to provide plausible random entropy values for non-enzymatic small-molecule aqueous reactions.
+
+        Current starting point (to further verify):
+
+        For decomposition reactions:
+            &Delta;S ~ Normal with mean=40 and &sigma;=20 ,  J/(mol&middot;K)
+            Note that 95% of the values will fall between 0 and 80 (i.e within 2&sigma; of the mean)
+            Further clipped to within the range [0, 100]
+
+        For synthesis reactions:
+            &Delta;S ~ Normal with mean=-40 and &sigma;=20 ,  J/(mol&middot;K)
+            Note that 95% of the values will fall between -80 and 0 (i.e within 2&sigma; of the mean)
+            Further clipped to within the range [-100, 0]
+
+        At biological temperature T &asymp; 300K, our distribution centers of 40 J/mol&middot;K will correspond to entropy values of:
+            300 * 40 J/mol = 12 kJ/mol
+
+        :param reaction_type:One of the following reaction types:
+                                "ReactionSynthesis", "ReactionDecomposition"
+        :return:            A random value for the change in entropy of the given reaction,
+                                in J/(mol&middot;K)
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='RandomReactionNetwork_forward_activation_gibbs_energy_normal'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>forward_activation_gibbs_energy_normal</td><td>delta_G :float, mean=70., sigma=15.</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Draw values for the forward activation free energy  &Delta;Gf&Dagger; from a normal distribution.
+
+        We also enforce :  &Delta;Gf&Dagger; >= 0   and  &Delta;Gf&Dagger; >= &Delta;G
+
+        Tentatively (to be further verified and validated), 
+        we use the following default parameter values:
+ 
+            mean=70. kJ/mol
+            sigma=15. kJ/mol
+
+        This is a coarse way to generate random forward activation free energies,
+        because no consideration is given to the reaction free energy &Delta;G, other than
+        enforcing &Delta;Gf&Dagger; >= &Delta;G.
+
+        For a more sophisticated approach, see forward_activation_free_energy_BEP()
+
+        :param delta_G: The reaction free energy Delta_G, in kJ/mol
+        :param mean:    The standard deviation, in kJ/mol, of the Gaussian values
+        :param sigma:   The standard deviation, in kJ/mol, of the Gaussian values
+
+        :return:        An estimate, based on a Normal distribution,
+                            of a plausible forward activation free energy, in kJ/mol,
+                            for a random reaction
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='RandomReactionNetwork_forward_activation_gibbs_energy_BEP'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>forward_activation_gibbs_energy_BEP</td><td>delta_G :float, alpha=0.5, beta=70., sigma=12.</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Using the Br&oslash;nsted-Evans-Polanyi relation (BEP),
+        the forward activation Gibbs free energy &Delta;Gf&Dagger; is modeled by:
+            &Delta;Gf&Dagger; = &alpha; &Delta;G + &beta; + &epsilon;
+        where
+            &Delta;G reaction free energy
+            &alpha; and &beta; are two parameters
+            &epsilon; is noise (because real reactions are not perfectly correlated)
+
+        We also enforce :  &Delta;Gf&Dagger; >= 0   and  &Delta;Gf&Dagger; >= &Delta;G
+
+        Tentatively (to be further verified and validated),
+        we use the following default parameter values:
+
+            &alpha;=0.5
+            &beta;=70 kJ/mol
+            &epsilon; modeled with a Normal distribution N(0, 12^2) , i.e. &sigma;=12 kJ/mol
+
+        See: "Molecular Driving Forces - Statistical Thermodynamics", by Dill & Bromberg (2nd edn, 2011)
+
+        :param delta_G: The reaction free energy &Delta;G, in kJ/mol
+        :param alpha:   The multiplicative parameter of the Br&oslash;nsted-Evans-Polanyi relation (BEP) model
+        :param beta:    The multiplicative parameter of the BEP model, in 70 kJ/mol
+        :param sigma:   The standard deviation, in kJ/mol, of the Gaussian noise to add to the estimates
+
+        :return:        An estimate, based on the Br&oslash;nsted-Evans-Polanyi relation (BEP),
+                            of a plausible forward activation free energy, in kJ/mol,
+                            for the given reaction free energy &Delta;G
+        </pre>
+</td>
+</tr>
+</table>
+
+
+<a name='RandomReactionNetwork_rate_constant_from_activation_gibbs_energy'></a>
+<table class='cd-main'>
+<tr><th>name</th><th>arguments</th><th>returns</th></tr>
+<tr><td class='cd-fun-name'>rate_constant_from_activation_gibbs_energy</td><td>activation_delta_G :float, temp :float</td><td>float</td></tr>
+<tr><td colspan=3 class='cd-description'>
+<pre>
+        Using the Eyring equation from transition state theory,
+        estimate the kinetic rate constant from the activation free energy.
+
+        We are working under the assumption that the transmission coefficient κ = 1
+        (the fraction of the flux through the transition state that proceeds to the product
+        without recrossing the transition state)
+
+        For more info: https://en.wikipedia.org/wiki/Eyring_equation
+
+        Note that, at T=300 K, every additional 5.7434 kJ/mol (R T ln10) of activation free energy
+        leads to a x10 decrease in the rate constant
+
+        :param activation_delta_G:  Activation free energy (forward or reverse), in kJ/mol
+        :param temp:                System's temperature, in degree Kelvins
+        :return:                    The kinetic rate constant, in 1/sec, for either the forward or reverse reaction,
+                                        depending on the type of activation_delta_G
+        </pre>
+</td>
+</tr>
+</table>
+
+
+
+
+
+
+</div>  <!-- scroll-canvas -->
+
+</body>
+</html>
